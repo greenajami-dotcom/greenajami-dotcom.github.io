@@ -64,40 +64,32 @@ h2 em{font-style:normal;color:var(--neon)}
 .tab[aria-pressed="true"]{background:var(--neon);color:#04140b;border-color:var(--neon);box-shadow:0 0 16px rgba(57,255,136,.35)}
 
 /* grid */
-.grid{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+.card{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"badge main" "cta cta";align-items:center;gap:12px 14px;
+  padding:14px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   transition:transform .2s,box-shadow .25s,border-color .2s;animation:pop .35s ease both}
-.card:hover{transform:translateY(-4px);border-color:var(--neon);box-shadow:0 12px 32px rgba(57,255,136,.14)}
+.card:hover{transform:translateY(-3px);border-color:rgba(57,255,136,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 30px rgba(57,255,136,.16)}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.thumb{position:relative;padding:14px;display:grid;place-items:center;color:var(--neon);
-  background:radial-gradient(circle at 50% 40%,#1d3329,#0d1612);border-bottom:1px solid var(--line)}
-.shot{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#0a110e;border-radius:12px;
-  padding:0;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.shot img{width:100%;height:100%;object-fit:contain;transition:transform .35s}
-.card:hover .shot img{transform:scale(1.06)}
-.shot.fallback{background:transparent;box-shadow:none}
-.art{filter:drop-shadow(0 0 10px rgba(57,255,136,.6));transition:transform .3s}
-.card:hover .art{transform:scale(1.12) rotate(-3deg)}
-.badge{position:absolute;top:10px;left:10px;z-index:1;font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:5px 10px;border-radius:999px;
-  background:var(--neon);color:#04140b;box-shadow:0 2px 10px rgba(0,0,0,.4)}
-.badge.hot{background:linear-gradient(135deg,#ff6a2b,#ff3d3d);color:#fff}
-.badge.best{background:var(--warn)}
-.badge.creator{background:#b48cff}
-.badge.pro{background:#5ab4ff}
-.badge.tiny{background:var(--neon2)}
-.body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
-.body h3{font-size:1.08rem;line-height:1.25}
-.hl{font-size:.93rem;color:var(--text)}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-size:.7rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
-.tier{align-self:flex-start;font-size:.8rem;font-weight:800;color:var(--neon);border:1px solid var(--neon);border-radius:999px;padding:3px 12px;
+.badge{--bc:#39ff88;grid-area:badge;width:76px;min-height:76px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;padding:6px 4px;text-align:center;color:var(--bc);background:rgba(0,0,0,.35);border:1px solid var(--bc);
+  box-shadow:0 0 18px -3px var(--bc),inset 0 0 14px -6px var(--bc)}
+.badge.hot{--bc:#ff6a2b}.badge.best{--bc:#ffd24a}.badge.creator{--bc:#b48cff}.badge.pro{--bc:#5ab4ff}.badge.tiny{--bc:#00e5a0}
+.badge .ico{font-size:1.6rem;line-height:1;filter:drop-shadow(0 0 6px var(--bc))}
+.badge .lbl{font-size:.54rem;font-weight:800;letter-spacing:.05em;line-height:1.15;text-transform:uppercase;text-shadow:0 0 8px var(--bc)}
+.main{grid-area:main;min-width:0;display:grid;gap:6px;justify-items:start}
+.main h3{font-size:1.02rem;line-height:1.25;font-weight:800}
+.tier{font-size:.74rem;font-weight:800;color:var(--neon);border:1px solid rgba(57,255,136,.6);border-radius:999px;padding:2px 10px;
   background:rgba(57,255,136,.08)}
-.foot{margin-top:auto;display:grid;gap:10px;padding-top:6px}
-.cta{width:100%;animation:pulse 2.4s ease-in-out infinite}
-.cta:hover{animation:none;box-shadow:0 0 0 3px rgba(57,255,136,.25),0 10px 30px rgba(57,255,136,.5)}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(57,255,136,.45)}50%{box-shadow:0 0 0 9px rgba(57,255,136,0)}}
+.hl{font-size:.86rem;color:#b9d0c4}
+.go{grid-area:cta;width:100%;white-space:nowrap}
+@media(min-width:520px){
+  .card{grid-template-columns:auto 1fr auto;grid-template-areas:"badge main cta"}
+  .go{width:auto;min-width:128px}
+}
 .bundle{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;padding:14px 16px;border-radius:var(--radius);
   border:1px dashed var(--neon);background:linear-gradient(135deg,rgba(57,255,136,.1),rgba(0,229,160,.04))}
 .bundle h3{font-size:1.02rem}
@@ -221,78 +213,64 @@ const AMAZON_TAG = "YOUR_TAG-20";
 /* =====================================================================
    PRODUCT DATA — EDIT HERE
    url:    product page (https://www.amazon.com/dp/ASIN). Your tag is added automatically.
-   image:  loaded from ./images/<id>.svg (custom illustrations, see images/README.md).
-           To use a real photo instead, save it as images/<id>.jpg and change the
-           extension in the <img src> inside renderProducts(). If the file is
-           missing, a glowing SVG icon (art) shows instead.
+   highlight: one punchy benefit line shown on the card.
    tier:   the "Under $X" tag AND the price-tab filter. Keep it above the real price.
-   badge:  shown on the photo. category: "tiny" puts it in the Tiny America Picks tab.
+   badge:  "<emoji> LABEL" in the glowing tile on the left. category: "tiny" puts it in the Tiny America Picks tab.
    No prices are hard-coded: visitors see the live price on Amazon.
    ===================================================================== */
 const PRODUCTS = [
   {
-    id: "g203", name: "Logitech G203 Wired Gaming Mouse", art: "mouse", tier: 20,
+    id: "g203", name: "Logitech G203 Wired Gaming Mouse", tier: 20,
     url: "https://www.amazon.com/dp/B07YN82X3B",
     badge: "🎮 ROBLOX PICK", badgeClass: "", tiny: false, tags: ["mouse", "rgb", "wired", "roblox", "bedwars"],
-    highlight: "8,000 DPI + Lightsync RGB — the #1 budget mouse for Roblox & BedWars."
+    highlight: "8,000 DPI + RGB for Roblox & BedWars."
   },
   {
-    id: "strip", name: "Govee 16.4ft RGBIC LED Strip Lights", art: "strip", tier: 15,
+    id: "strip", name: "Govee 16.4ft RGBIC LED Strip Lights", tier: 15,
     url: "https://www.amazon.com/dp/B0991Q94KP",
     badge: "🔥 HOT DEAL", badgeClass: "hot", tiny: true, tags: ["rgb", "lighting", "desk", "led", "backlight"],
-    highlight: "Multi-color segments + music sync to make your room look like a pro studio."
+    highlight: "Music-sync RGB that turns your room into a studio."
   },
   {
-    id: "bengoo", name: "BENGOO G9000 Stereo Gaming Headset", art: "headset", tier: 25,
+    id: "bengoo", name: "BENGOO G9000 Stereo Gaming Headset", tier: 25,
     url: "https://www.amazon.com/dp/B01H6GUCCQ",
     badge: "⭐ BEST SELLER", badgeClass: "best", tiny: false, tags: ["headset", "audio", "mic", "led", "budget"],
-    highlight: "Surround-style sound + noise-reducing mic & LED earcups, a fan favorite on Amazon."
+    highlight: "Surround-style sound, LED earcups & a noise-reducing mic."
   },
   {
-    id: "m602", name: "Redragon M602 Wired RGB Gaming Mouse", art: "mouse", tier: 20,
+    id: "m602", name: "Redragon M602 Wired RGB Gaming Mouse", tier: 20,
     url: "https://www.amazon.com/dp/B011HMDZ0Q",
     badge: "🔥 HOT DEAL", badgeClass: "hot", tiny: false, tags: ["mouse", "rgb", "wired", "programmable"],
-    highlight: "7,200 DPI + 7 programmable buttons & aggressive RGB backlighting."
+    highlight: "7,200 DPI, 7 programmable buttons & wild RGB."
   },
   {
-    id: "fifine", name: "FIFINE K669B USB Condenser Microphone", art: "mic", tier: 30,
+    id: "fifine", name: "FIFINE K669B USB Condenser Microphone", tier: 30,
     url: "https://www.amazon.com/dp/B06XCKGL2G",
     badge: "🎬 CREATOR PICK", badgeClass: "creator", tiny: true, tags: ["mic", "usb", "streaming", "voiceover", "shorts"],
-    highlight: "Crisp plug-and-play voiceover audio for YouTube Shorts & TikTok."
+    highlight: "Plug-and-play voiceovers for Shorts & TikTok."
   },
   {
-    id: "qck", name: "SteelSeries QcK Gaming Mouse Pad", art: "pad", tier: 15,
+    id: "qck", name: "SteelSeries QcK Gaming Mouse Pad", tier: 15,
     url: "https://www.amazon.com/dp/B000UEZ36W",
-    badge: "", badgeClass: "", tiny: false, tags: ["mouse pad", "cloth", "desk", "budget"],
-    highlight: "Pro-grade micro-woven cloth surface for smooth, accurate aim."
+    badge: "💎 BUDGET PICK", badgeClass: "", tiny: false, tags: ["mouse pad", "cloth", "desk", "budget"],
+    highlight: "Smooth cloth surface for steady, accurate aim."
   },
   {
-    id: "deathadder", name: "Razer DeathAdder Essential Gaming Mouse", art: "mouse", tier: 25,
+    id: "deathadder", name: "Razer DeathAdder Essential Gaming Mouse", tier: 25,
     url: "https://www.amazon.com/dp/B094PS5RZQ",
     badge: "🎯 PRO PICK", badgeClass: "pro", tiny: false, tags: ["mouse", "wired", "ergonomic", "razer"],
-    highlight: "Iconic ergonomic shape with mechanical switches built for long sessions."
+    highlight: "Iconic ergonomic shape for long sessions."
   },
   {
-    id: "bars", name: "Govee Smart LED Light Bars", art: "bars", tier: 35,
+    id: "bars", name: "Govee Smart LED Light Bars", tier: 35,
     url: "https://www.amazon.com/dp/B08MZRD646",
     badge: "🗺️ TINY AMERICA PICK", badgeClass: "tiny", tiny: true, tags: ["lighting", "rgb", "desk", "backlight", "smart"],
-    highlight: "Dual desk light bars that sync with game audio and add instant background glow."
+    highlight: "Game-synced desk glow for an instant background vibe."
   }
 ];
 
 /* Starter bundle: product ids from the list above */
 const BUNDLE = ["g203", "strip", "bengoo"];
-
-/* Clean inline SVG product art (fallback when a photo can't load) */
-const ART = {
-  mouse:   '<path d="M32 8c-9 0-16 7-16 16v18c0 9 7 14 16 14s16-5 16-14V24c0-9-7-16-16-16z"/><path d="M32 8v20M16 28h32"/>',
-  mic:     '<rect x="22" y="6" width="20" height="30" rx="10"/><path d="M14 30c0 10 8 16 18 16s18-6 18-16M32 46v10M22 58h20M26 16h12M26 22h12"/>',
-  strip:   '<path d="M6 44c10-22 20 12 30-8s16-12 22-6"/><circle cx="10" cy="40" r="3"/><circle cx="26" cy="38" r="3"/><circle cx="42" cy="30" r="3"/><circle cx="56" cy="24" r="3"/><path d="M6 52h52" opacity=".4"/>',
-  headset: '<path d="M12 36V30a20 20 0 0 1 40 0v6"/><rect x="8" y="34" width="10" height="16" rx="4"/><rect x="46" y="34" width="10" height="16" rx="4"/><path d="M52 50c0 6-6 8-14 8"/>',
-  pad:     '<rect x="4" y="14" width="56" height="36" rx="6"/><rect x="40" y="22" width="10" height="16" rx="5"/><path d="M40 30h10M12 22h18M12 30h12" opacity=".6"/>',
-  bars:    '<rect x="12" y="8" width="8" height="48" rx="4"/><rect x="44" y="8" width="8" height="48" rx="4"/><path d="M26 20h12M26 32h12M26 44h12" opacity=".5"/>'
-};
-const artSvg = (p, size) => `<svg class="art" viewBox="0 0 64 64" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ART[p.art] || ""}</svg>`;
 
 /* Build the Amazon link: your product URL (or an Amazon search) + your tag */
 function amazonLink(p) {
@@ -329,36 +307,20 @@ function renderProducts() {
   const tab = TABS.find(t => t.id === activeTab);
   const list = PRODUCTS.filter(p => tab.test(p) &&
     (!q || (p.name + " " + p.tags.join(" ")).toLowerCase().includes(q)));
-  $("grid").innerHTML = list.length ? list.map((p, i) => `
-    <article class="card" style="animation-delay:${i * 50}ms">
-      <div class="thumb">
-        ${p.badge ? `<div class="badge ${p.badgeClass}">${esc(p.badge)}</div>` : ""}
-        <div class="shot" data-id="${p.id}">
-          <img src="./images/${p.id}.svg" alt="${esc(p.name)}" loading="lazy">
-        </div>
-      </div>
-      <div class="body">
+  $("grid").innerHTML = list.length ? list.map((p, i) => {
+    const [ico, ...lbl] = (p.badge || "💎 BUDGET PICK").split(" ");
+    return `
+    <article class="card" style="animation-delay:${i * 45}ms">
+      <div class="badge ${p.badgeClass}"><span class="ico">${ico}</span><span class="lbl">${esc(lbl.join(" "))}</span></div>
+      <div class="main">
         <h3>${esc(p.name)}</h3>
         <span class="tier">Under $${p.tier}</span>
         <p class="hl">${esc(p.highlight)}</p>
-        <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-        <div class="foot">
-          <a class="btn primary cta" href="${esc(amazonLink(p))}" target="_blank" rel="sponsored noopener">Check Today's Deal on Amazon →</a>
-        </div>
       </div>
-    </article>`).join("") : `<div class="empty">No matches. Try another search or category. 🔍</div>`;
+      <a class="btn primary go" href="${esc(amazonLink(p))}" target="_blank" rel="sponsored noopener">Check Deal →</a>
+    </article>`;
+  }).join("") : `<div class="empty">No matches. Try another search or category. 🔍</div>`;
 }
-
-/* If a product photo is blocked or missing, swap in the glowing SVG icon.
-   (error events don't bubble, so listen in the capture phase.) */
-$("grid").addEventListener("error", e => {
-  const img = e.target;
-  if (!(img instanceof HTMLImageElement)) return;
-  const box = img.closest(".shot"); if (!box) return;
-  const p = PRODUCTS.find(x => x.id === box.dataset.id);
-  box.classList.add("fallback");
-  box.innerHTML = p ? artSvg(p, 96) : "";
-}, true);
 
 function renderBundle() {
   const items = BUNDLE.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
