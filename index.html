@@ -221,7 +221,9 @@ const AMAZON_TAG = "YOUR_TAG-20";
 /* =====================================================================
    PRODUCT DATA — EDIT HERE
    url:    product page (https://www.amazon.com/dp/ASIN). Your tag is added automatically.
-   image:  product photo URL. If it fails to load, a glowing SVG icon (art) shows instead.
+   image:  optional remote photo URL, tried only if ./images/<id>.jpg is missing.
+           Best: save your own photo of the product as images/<id>.jpg (see images/README.md).
+           If neither loads, a glowing SVG icon (art) shows instead.
    tier:   the "Under $X" tag AND the price-tab filter. Keep it above the real price.
    badge:  shown on the photo. category: "tiny" puts it in the Tiny America Picks tab.
    No prices are hard-coded: visitors see the live price on Amazon.
@@ -339,7 +341,7 @@ function renderProducts() {
       <div class="thumb">
         ${p.badge ? `<div class="badge ${p.badgeClass}">${esc(p.badge)}</div>` : ""}
         <div class="shot" data-id="${p.id}">
-          <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer">
+          <img src="./images/${p.id}.jpg" data-step="0" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer">
         </div>
       </div>
       <div class="body">
@@ -361,6 +363,8 @@ $("grid").addEventListener("error", e => {
   if (!(img instanceof HTMLImageElement)) return;
   const box = img.closest(".shot"); if (!box) return;
   const p = PRODUCTS.find(x => x.id === box.dataset.id);
+  /* Photo order: ./images/<id>.jpg (yours) -> p.image (remote URL) -> SVG icon */
+  if (img.dataset.step === "0" && p && p.image) { img.dataset.step = "1"; img.src = p.image; return; }
   box.classList.add("fallback");
   box.innerHTML = p ? artSvg(p, 96) : "";
 }, true);
