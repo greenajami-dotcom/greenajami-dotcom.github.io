@@ -73,8 +73,9 @@ h2 em{font-style:normal;color:var(--neon)}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .thumb{position:relative;height:130px;display:grid;place-items:center;font-size:3.4rem;
   background:linear-gradient(135deg,var(--card2),#0e1814);border-bottom:1px solid var(--line);transition:transform .3s}
-.card:hover .thumb span{transform:scale(1.12) rotate(-3deg)}
-.thumb span{transition:transform .3s;display:inline-block}
+.thumb{color:var(--neon)}
+.art{filter:drop-shadow(0 0 8px rgba(57,255,136,.55));transition:transform .3s}
+.card:hover .art{transform:scale(1.12) rotate(-3deg)}
 .badge{position:absolute;top:10px;left:10px;font-size:.68rem;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;
   background:var(--neon);color:#04140b}
 .badge.creator{background:#b48cff}
@@ -184,7 +185,7 @@ footer nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-to
 <footer>
   <div class="wrap">
     <p class="disc"><strong>Disclosure:</strong> As an affiliate, I earn a small commission from qualifying purchases at no extra cost to you.</p>
-    <p>© <span id="year"></span> GreenbeenPlays · Prices and ratings are placeholders and may change.</p>
+    <p>© <span id="year"></span> GreenbeenPlays · Prices and ratings are approximate and may change. Check Amazon for current details.</p>
     <nav>
       <a href="https://www.youtube.com/@GreenbeenPlays9" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.tiktok.com/@greenbeen972" target="_blank" rel="noopener">TikTok</a>
@@ -196,62 +197,89 @@ footer nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-to
 
 <script>
 /* =====================================================================
+   AMAZON ASSOCIATES ID — paste your tag ONCE here (e.g. "greenbeen-20").
+   Every "Check Price / Buy" button below adds it automatically.
+   ===================================================================== */
+const AMAZON_TAG = "YOUR_TAG-20";
+
+/* =====================================================================
    PRODUCT DATA — EDIT HERE
-   To add your real affiliate links, replace each  link: "#"  below.
-   Each product has a "// REPLACE_WITH_AFFILIATE_LINK" comment on that line.
+   Each button opens an Amazon search for "search" with your tag attached.
+   For a direct product page, add  url: "https://www.amazon.com/dp/ASIN"
+   to a product (the tag is added for you). Prices (~) and ratings are
+   approximate, so double-check them on Amazon before you publish.
    categories: any of "gaming", "creator", "tiny"  ("Under $50" is automatic from price)
-   badge: "BEST VALUE" | "CREATOR PICK" | "UNDER $30" | "" (none)
+   badge: "BEST VALUE" | "CREATOR PICK" | "UNDER $30" | ""  (none)
    ===================================================================== */
 const PRODUCTS = [
   {
-    name: "Wireless Gaming Mouse", icon: "🖱️", price: 39.99, rating: 4.6, reviews: 2184,
-    categories: ["gaming"], badge: "BEST VALUE", tags: ["mouse", "wireless", "fps"],
-    pros: ["Lightweight, 60-hour battery", "Low-latency 2.4GHz"], cons: ["Software is basic"],
-    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+    name: "Logitech G Pro X Superlight", art: "mouse", price: 129, rating: 4.6,
+    search: "Logitech G Pro X Superlight wireless gaming mouse",
+    categories: ["gaming"], badge: "", tags: ["mouse", "wireless", "fps", "esports"],
+    pros: ["Under 63g, super light", "Pro-grade HERO sensor"], cons: ["Premium price"]
   },
   {
-    name: "RGB LED Desk Strip (16ft)", icon: "💡", price: 24.99, rating: 4.4, reviews: 5310,
-    categories: ["gaming", "creator"], badge: "UNDER $30", tags: ["rgb", "lighting", "desk", "led"],
-    pros: ["App + remote control", "Music sync mode"], cons: ["Adhesive can weaken"],
-    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+    name: "Elgato Wave:3 USB Mic", art: "mic", price: 110, rating: 4.5,
+    search: "Elgato Wave:3 USB condenser microphone",
+    categories: ["creator", "tiny"], badge: "CREATOR PICK", tags: ["mic", "usb", "streaming", "voiceover"],
+    pros: ["Clipguard stops audio clipping", "Wave Link mixing software"], cons: ["Not the cheapest mic"]
   },
   {
-    name: "USB Condenser Microphone", icon: "🎙️", price: 49.99, rating: 4.5, reviews: 3927,
-    categories: ["creator"], badge: "CREATOR PICK", tags: ["mic", "usb", "streaming", "voiceover"],
-    pros: ["Crisp plug-and-play audio", "Mute button + gain knob"], cons: ["Picks up room echo"],
-    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+    name: "Keychron K2 Wireless Keyboard", art: "keyboard", price: 89, rating: 4.4,
+    search: "Keychron K2 wireless mechanical keyboard",
+    categories: ["gaming", "creator"], badge: "BEST VALUE", tags: ["keyboard", "mechanical", "bluetooth", "compact"],
+    pros: ["Compact 75% layout", "Bluetooth + wired, Mac/Win"], cons: ["Thick-ish chassis"]
   },
   {
-    name: "Mechanical Keyboard (Hot-Swap)", icon: "⌨️", price: 69.99, rating: 4.7, reviews: 1642,
-    categories: ["gaming", "creator"], badge: "", tags: ["keyboard", "mechanical", "hot-swap"],
-    pros: ["Swap switches without soldering", "Satisfying typing sound"], cons: ["A bit loud for calls"],
-    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+    name: "Govee RGBIC LED Strip Lights", art: "strip", price: 28, rating: 4.4,
+    search: "Govee RGBIC LED strip lights",
+    categories: ["gaming", "creator", "tiny"], badge: "UNDER $30", tags: ["rgb", "lighting", "desk", "led", "backlight"],
+    pros: ["Multi-color zones per strip", "App + music sync"], cons: ["Adhesive can weaken"]
   },
   {
-    name: "Phone Tripod with Ring Light", icon: "📱", price: 27.99, rating: 4.3, reviews: 8750,
-    categories: ["creator", "tiny"], badge: "UNDER $30", tags: ["tripod", "ring light", "tiktok", "shorts"],
-    pros: ["Perfect for filming Shorts", "Extends to 60 inches"], cons: ["Light is a little cool-toned"],
-    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+    name: "HyperX Cloud III Headset", art: "headset", price: 99, rating: 4.6,
+    search: "HyperX Cloud III gaming headset",
+    categories: ["gaming"], badge: "BEST VALUE", tags: ["headset", "audio", "comfort", "mic"],
+    pros: ["Very comfy memory foam", "Durable aluminum frame"], cons: ["Wired only"]
   },
   {
-    name: "Gaming Headset with Mic", icon: "🎧", price: 44.99, rating: 4.4, reviews: 4096,
-    categories: ["gaming"], badge: "BEST VALUE", tags: ["headset", "audio", "surround"],
-    pros: ["Comfortable memory-foam pads", "Detachable mic"], cons: ["Plastic build"],
-    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+    name: "Elgato Stream Deck MK.2", art: "deck", price: 150, rating: 4.7,
+    search: "Elgato Stream Deck MK.2",
+    categories: ["creator"], badge: "CREATOR PICK", tags: ["stream deck", "macros", "streaming", "shortcuts"],
+    pros: ["15 customizable LCD keys", "Great for OBS and editing"], cons: ["Pricey for a macro pad"]
   },
   {
-    name: "Mini Display Shelf Set", icon: "🏠", price: 18.99, rating: 4.5, reviews: 1203,
-    categories: ["creator", "tiny"], badge: "UNDER $30", tags: ["tiny", "miniature", "display", "shelf"],
-    pros: ["Great for tiny-scene builds", "Easy tool-free setup"], cons: ["Small weight limit"],
-    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+    name: "Razer Seiren Mini Mic", art: "minimic", price: 40, rating: 4.3,
+    search: "Razer Seiren Mini USB microphone",
+    categories: ["creator", "tiny"], badge: "", tags: ["mic", "usb", "compact", "budget", "streaming"],
+    pros: ["Tiny footprint, plug and play", "Solid sound for the price"], cons: ["No gain knob"]
   },
   {
-    name: "4K Webcam with Auto-Focus", icon: "📷", price: 79.99, rating: 4.6, reviews: 2788,
-    categories: ["creator"], badge: "CREATOR PICK", tags: ["webcam", "4k", "streaming", "camera"],
-    pros: ["Sharp image in low light", "Built-in privacy cover"], cons: ["Needs USB 3.0 port"],
-    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+    name: "BenQ ScreenBar Monitor Light", art: "bar", price: 109, rating: 4.6,
+    search: "BenQ ScreenBar monitor light bar",
+    categories: ["creator", "tiny"], badge: "", tags: ["lighting", "monitor", "desk", "no glare"],
+    pros: ["No screen glare", "Auto-dimming sensor"], cons: ["Needs a flat-top monitor"]
   }
 ];
+
+/* Clean inline SVG product art (stroke uses the neon accent colour) */
+const ART = {
+  mouse:   '<path d="M32 8c-9 0-16 7-16 16v18c0 9 7 14 16 14s16-5 16-14V24c0-9-7-16-16-16z"/><path d="M32 8v20M16 28h32"/>',
+  mic:     '<rect x="22" y="6" width="20" height="30" rx="10"/><path d="M14 30c0 10 8 16 18 16s18-6 18-16M32 46v10M22 58h20M26 16h12M26 22h12"/>',
+  keyboard:'<rect x="4" y="16" width="56" height="32" rx="5"/><path d="M12 25h4M20 25h4M28 25h4M36 25h4M44 25h4M12 33h4M20 33h4M28 33h4M36 33h4M44 33h4M18 41h28"/>',
+  strip:   '<path d="M6 44c10-22 20 12 30-8s16-12 22-6"/><circle cx="10" cy="40" r="3"/><circle cx="26" cy="38" r="3"/><circle cx="42" cy="30" r="3"/><circle cx="56" cy="24" r="3"/><path d="M6 52h52" opacity=".4"/>',
+  headset: '<path d="M12 36V30a20 20 0 0 1 40 0v6"/><rect x="8" y="34" width="10" height="16" rx="4"/><rect x="46" y="34" width="10" height="16" rx="4"/><path d="M52 50c0 6-6 8-14 8"/>',
+  deck:    '<rect x="6" y="10" width="52" height="44" rx="6"/><rect x="14" y="18" width="10" height="9" rx="2"/><rect x="27" y="18" width="10" height="9" rx="2"/><rect x="40" y="18" width="10" height="9" rx="2"/><rect x="14" y="31" width="10" height="9" rx="2"/><rect x="27" y="31" width="10" height="9" rx="2"/><rect x="40" y="31" width="10" height="9" rx="2"/>',
+  minimic: '<rect x="25" y="8" width="14" height="26" rx="7"/><path d="M18 28c0 8 6 12 14 12s14-4 14-12M32 40v8M22 52h20"/>',
+  bar:     '<rect x="6" y="8" width="52" height="26" rx="3"/><path d="M12 42h40"/><path d="M20 46l-6 8M32 46v8M44 46l6 8" opacity=".6"/>'
+};
+
+/* Build the Amazon link: your product URL (or an Amazon search) + your tag */
+function amazonLink(p) {
+  const tag = encodeURIComponent(AMAZON_TAG);
+  if (p.url) return p.url + (p.url.includes("?") ? "&" : "?") + "tag=" + tag;
+  return "https://www.amazon.com/s?k=" + encodeURIComponent(p.search || p.name) + "&tag=" + tag;
+}
 
 /* TINY AMERICA — add a state here when a new one goes live */
 const LIVE_STATES = ["California","Nevada","Colorado","Missouri","Texas","Michigan","Tennessee","Kentucky","Florida","New York"];
@@ -289,21 +317,21 @@ function renderProducts() {
     (!q || (p.name + " " + p.tags.join(" ")).toLowerCase().includes(q)));
   $("grid").innerHTML = list.length ? list.map((p, i) => `
     <article class="card" style="animation-delay:${i * 50}ms">
-      <div class="thumb"><span aria-hidden="true">${p.icon}</span>
+      <div class="thumb"><svg class="art" viewBox="0 0 64 64" width="84" height="84" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ART[p.art] || ""}</svg>
         ${p.badge ? `<div class="badge ${BADGE_CLASS[p.badge] || ""}">${esc(p.badge)}</div>` : ""}
       </div>
       <div class="body">
         <h3>${esc(p.name)}</h3>
         <div class="rating"><span class="stars" aria-label="${p.rating} out of 5 stars">${stars(p.rating)}</span>
-          ${p.rating.toFixed(1)} (${p.reviews.toLocaleString()})</div>
+          ${p.rating.toFixed(1)}</div>
         <ul class="list">
           ${p.pros.map(x => `<li class="pro">${esc(x)}</li>`).join("")}
           ${p.cons.map(x => `<li class="con">${esc(x)}</li>`).join("")}
         </ul>
         <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <div class="foot">
-          <div class="price">$${p.price.toFixed(2)}</div>
-          <a class="btn primary" href="${esc(p.link)}" target="_blank" rel="sponsored noopener">Check Price / Buy</a>
+          <div class="price" title="Approximate price. Check Amazon for the current price.">~$${p.price}</div>
+          <a class="btn primary" href="${esc(amazonLink(p))}" target="_blank" rel="sponsored noopener">Check Price / Buy</a>
         </div>
       </div>
     </article>`).join("") : `<div class="empty">No matches. Try another search or category. 🔍</div>`;
