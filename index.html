@@ -84,6 +84,12 @@ h2 em{font-style:normal;color:var(--neon)}
 .main h3{font-size:1.02rem;line-height:1.25;font-weight:800}
 .tier{font-size:.74rem;font-weight:800;color:var(--neon);border:1px solid rgba(57,255,136,.6);border-radius:999px;padding:2px 10px;
   background:rgba(57,255,136,.08)}
+.price{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.old{color:#8a9a92;text-decoration:line-through;font-size:.9rem}
+.sale{color:#22c55e;font-size:1.45rem;font-weight:800;line-height:1;text-shadow:0 0 12px rgba(34,197,94,.75),0 0 26px rgba(34,197,94,.35)}
+.off{font-size:.66rem;font-weight:800;letter-spacing:.04em;color:#fff;padding:3px 8px;border-radius:6px;
+  background:linear-gradient(135deg,#ff4d4d,#ff8a2b);box-shadow:0 0 10px rgba(255,90,60,.45)}
+.pricenote{margin-top:14px;text-align:center;font-size:.78rem;color:var(--muted)}
 .hl{font-size:.86rem;color:#b9d0c4}
 .go{grid-area:cta;width:100%;white-space:nowrap}
 @media(min-width:520px){
@@ -157,6 +163,7 @@ footer nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-to
     <div class="bundle" id="bundle"></div>
 
     <div class="grid" id="grid" aria-live="polite"></div>
+    <p class="pricenote" id="pricenote"></p>
   </section>
 
   <section id="tiny-america" aria-labelledby="ta-title">
@@ -211,57 +218,80 @@ footer nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-to
 const AMAZON_TAG = "YOUR_TAG-20";
 
 /* =====================================================================
-   PRODUCT DATA — EDIT HERE
+   HOW TO UPDATE PRICES (takes seconds)
+   1. Find the product below. Its first line looks like:
+        oldPrice: "$29.99", salePrice: "$19.99",
+   2. Change the numbers inside the quotes. Keep the "$" and two decimals.
+      - oldPrice  = the regular/list price (shown gray with a line through it)
+      - salePrice = today's price (shown in bold neon green)
+   3. The red "33% OFF" badge is worked out for you from those two prices.
+      To force your own text, add  off: "HOT",  to that product.
+      To hide the old price and badge, delete the oldPrice value (oldPrice: "").
+   4. Set PRICES_UPDATED just below to today's date, then save. Done.
+   Amazon prices change often and Amazon's rules say displayed prices must be
+   accurate, so keep these current and leave the "as of" date note visible.
+   ---------------------------------------------------------------------
+   OTHER FIELDS
    url:    product page (https://www.amazon.com/dp/ASIN). Your tag is added automatically.
+   tier:   the "Under $X" tag AND the price-tab filter. Keep it above the sale price.
+   badge:  "<emoji> LABEL" in the glowing tile on the left.
+   tiny:   true puts it in the Tiny America Picks tab.
    highlight: one punchy benefit line shown on the card.
-   tier:   the "Under $X" tag AND the price-tab filter. Keep it above the real price.
-   badge:  "<emoji> LABEL" in the glowing tile on the left. category: "tiny" puts it in the Tiny America Picks tab.
-   No prices are hard-coded: visitors see the live price on Amazon.
    ===================================================================== */
+const PRICES_UPDATED = "Dec 13, 2026";
+
 const PRODUCTS = [
   {
+    oldPrice: "$29.99", salePrice: "$19.99",
     id: "g203", name: "Logitech G203 Wired Gaming Mouse", tier: 20,
     url: "https://www.amazon.com/dp/B07YN82X3B",
     badge: "🎮 ROBLOX PICK", badgeClass: "", tiny: false, tags: ["mouse", "rgb", "wired", "roblox", "bedwars"],
     highlight: "8,000 DPI + RGB for Roblox & BedWars."
   },
   {
+    oldPrice: "$14.99", salePrice: "$10.99",
     id: "strip", name: "Govee 16.4ft RGBIC LED Strip Lights", tier: 15,
     url: "https://www.amazon.com/dp/B0991Q94KP",
     badge: "🔥 HOT DEAL", badgeClass: "hot", tiny: true, tags: ["rgb", "lighting", "desk", "led", "backlight"],
     highlight: "Music-sync RGB that turns your room into a studio."
   },
   {
+    oldPrice: "$35.99", salePrice: "$21.99",
     id: "bengoo", name: "BENGOO G9000 Stereo Gaming Headset", tier: 25,
     url: "https://www.amazon.com/dp/B01H6GUCCQ",
     badge: "⭐ BEST SELLER", badgeClass: "best", tiny: false, tags: ["headset", "audio", "mic", "led", "budget"],
     highlight: "Surround-style sound, LED earcups & a noise-reducing mic."
   },
   {
+    oldPrice: "$24.99", salePrice: "$16.99",
     id: "m602", name: "Redragon M602 Wired RGB Gaming Mouse", tier: 20,
     url: "https://www.amazon.com/dp/B011HMDZ0Q",
     badge: "🔥 HOT DEAL", badgeClass: "hot", tiny: false, tags: ["mouse", "rgb", "wired", "programmable"],
     highlight: "7,200 DPI, 7 programmable buttons & wild RGB."
   },
   {
+    oldPrice: "$39.99", salePrice: "$27.99",
     id: "fifine", name: "FIFINE K669B USB Condenser Microphone", tier: 30,
     url: "https://www.amazon.com/dp/B06XCKGL2G",
     badge: "🎬 CREATOR PICK", badgeClass: "creator", tiny: true, tags: ["mic", "usb", "streaming", "voiceover", "shorts"],
     highlight: "Plug-and-play voiceovers for Shorts & TikTok."
   },
   {
+    oldPrice: "$14.99", salePrice: "$9.99",
     id: "qck", name: "SteelSeries QcK Gaming Mouse Pad", tier: 15,
     url: "https://www.amazon.com/dp/B000UEZ36W",
     badge: "💎 BUDGET PICK", badgeClass: "", tiny: false, tags: ["mouse pad", "cloth", "desk", "budget"],
     highlight: "Smooth cloth surface for steady, accurate aim."
   },
   {
+    oldPrice: "$29.99", salePrice: "$21.99",
     id: "deathadder", name: "Razer DeathAdder Essential Gaming Mouse", tier: 25,
     url: "https://www.amazon.com/dp/B094PS5RZQ",
     badge: "🎯 PRO PICK", badgeClass: "pro", tiny: false, tags: ["mouse", "wired", "ergonomic", "razer"],
     highlight: "Iconic ergonomic shape for long sessions."
   },
   {
+    oldPrice: "$44.99", salePrice: "$31.99",
     id: "bars", name: "Govee Smart LED Light Bars", tier: 35,
     url: "https://www.amazon.com/dp/B08MZRD646",
     badge: "🗺️ TINY AMERICA PICK", badgeClass: "tiny", tiny: true, tags: ["lighting", "rgb", "desk", "backlight", "smart"],
@@ -271,6 +301,14 @@ const PRODUCTS = [
 
 /* Starter bundle: product ids from the list above */
 const BUNDLE = ["g203", "strip", "bengoo"];
+
+/* Price helpers: "$29.99" -> 29.99, and the automatic "33% OFF" badge */
+const num = v => parseFloat(String(v || "").replace(/[^0-9.]/g, ""));
+function offLabel(p) {
+  if (p.off) return p.off;
+  const o = num(p.oldPrice), n = num(p.salePrice);
+  return o > n && n > 0 ? Math.round((1 - n / o) * 100) + "% OFF" : "";
+}
 
 /* Build the Amazon link: your product URL (or an Amazon search) + your tag */
 function amazonLink(p) {
@@ -315,6 +353,11 @@ function renderProducts() {
       <div class="main">
         <h3>${esc(p.name)}</h3>
         <span class="tier">Under $${p.tier}</span>
+        <div class="price">
+          ${p.oldPrice ? `<s class="old" aria-label="Original price">${esc(p.oldPrice)}</s>` : ""}
+          <strong class="sale">${esc(p.salePrice)}</strong>
+          ${p.oldPrice && offLabel(p) ? `<span class="off">${esc(offLabel(p))}</span>` : ""}
+        </div>
         <p class="hl">${esc(p.highlight)}</p>
       </div>
       <a class="btn primary go" href="${esc(amazonLink(p))}" target="_blank" rel="sponsored noopener">Check Deal →</a>
@@ -376,6 +419,7 @@ $("copyBtn").addEventListener("click", async () => {
   say(ok ? "Copied! Now paste it on my latest Short or TikTok 👇" : "Couldn't copy automatically. Select the text above and copy it.", !ok);
 });
 
+$("pricenote").textContent = `Prices shown as of ${PRICES_UPDATED} and may change. Check Amazon for the current price and availability.`;
 renderTabs(); renderBundle(); renderProducts(); renderStates(); updatePreview();
 $("year").textContent = new Date().getFullYear();
 </script>
