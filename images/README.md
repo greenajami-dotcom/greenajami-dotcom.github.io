@@ -1,23 +1,20 @@
-# Product photos
+# Product images
 
-Drop one photo per product in this folder, named after the product `id` in the
-`PRODUCTS` array of `index.html`, as a `.jpg`:
+Each product card loads `images/<id>.svg`, where `<id>` is the product `id` in the
+`PRODUCTS` array of `index.html`. These are custom illustrations drawn for this site
+(not photos of the exact products), so there are no licensing or attribution issues.
 
 | File | Product |
 | --- | --- |
-| `g203.jpg` | Logitech G203 Wired Gaming Mouse |
-| `strip.jpg` | Govee 16.4ft RGBIC LED Strip Lights |
-| `bengoo.jpg` | BENGOO G9000 Stereo Gaming Headset |
-| `m602.jpg` | Redragon M602 Wired RGB Gaming Mouse |
-| `fifine.jpg` | FIFINE K669B USB Condenser Microphone |
-| `qck.jpg` | SteelSeries QcK Gaming Mouse Pad |
-| `deathadder.jpg` | Razer DeathAdder Essential Gaming Mouse |
-| `bars.jpg` | Govee Smart LED Light Bars |
+| `g203.svg` | Logitech G203 Wired Gaming Mouse |
+| `strip.svg` | Govee 16.4ft RGBIC LED Strip Lights |
+| `bengoo.svg` | BENGOO G9000 Stereo Gaming Headset |
+| `m602.svg` | Redragon M602 Wired RGB Gaming Mouse |
+| `fifine.svg` | FIFINE K669B USB Condenser Microphone |
+| `qck.svg` | SteelSeries QcK Gaming Mouse Pad |
+| `deathadder.svg` | Razer DeathAdder Essential Gaming Mouse |
+| `bars.svg` | Govee Smart LED Light Bars |
 
-Square or landscape photos work best (about 800px, under 200 KB). Photos show on
-a white card. A card with no file here falls back to its remote `image` URL, then
-to a glowing SVG icon.
-
-Use photos you took yourself or have the right to publish. Amazon's Associates
-terms do not allow copying Amazon product images onto your own site; use
-Amazon's own image links or SiteStripe for those.
+Replace any file with your own artwork or photo (keep a 4:3 shape, such as 800x600).
+If you switch to `.jpg` or `.png`, change the extension in the `<img src>` in
+`renderProducts()`. A missing file falls back to a glowing SVG icon.

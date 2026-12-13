@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img">
+<defs>
+<radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#3a2a1a"/><stop offset="1" stop-color="#0e0a07"/></radialGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d464d"/><stop offset=".5" stop-color="#1a1e22"/><stop offset="1" stop-color="#0a0c0d"/></linearGradient>
+<linearGradient id="bodyH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0e10"/><stop offset=".3" stop-color="#2a3137"/><stop offset=".6" stop-color="#171b1f"/><stop offset="1" stop-color="#07080a"/></linearGradient>
+<linearGradient id="rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3b3b"/><stop offset=".25" stop-color="#ffb02e"/><stop offset=".5" stop-color="#39ff88"/><stop offset=".75" stop-color="#2ec4ff"/><stop offset="1" stop-color="#b44cff"/></linearGradient>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="glow2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+
+</defs>
+<rect width="400" height="300" fill="url(#bg)"/>
+<ellipse cx="200" cy="278" rx="120" ry="12" fill="#000" opacity=".45"/>
+
+<ellipse cx="200" cy="272" rx="150" ry="14" fill="#000" opacity=".5"/>
+<path d="M44 74 L356 74 Q372 74 372 90 L372 236 Q372 252 356 252 L44 252 Q28 252 28 236 L28 90 Q28 74 44 74 Z" fill="#000" opacity=".5" transform="translate(0,8)"/>
+<path d="M44 66 L356 66 Q372 66 372 82 L372 228 Q372 244 356 244 L44 244 Q28 244 28 228 L28 82 Q28 66 44 66 Z" fill="#161a1d" stroke="#0a0c0d" stroke-width="3"/>
+<pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3H6M3 0V6" stroke="#2a3238" stroke-width="1"/></pattern>
+<path d="M44 66 L356 66 Q372 66 372 82 L372 228 Q372 244 356 244 L44 244 Q28 244 28 228 L28 82 Q28 66 44 66 Z" fill="url(#weave)" opacity=".9"/>
+<path d="M44 74 L356 74 Q364 74 364 82 L364 228 Q364 236 356 236 L44 236 Q36 236 36 228 L36 82 Q36 74 44 74 Z" fill="none" stroke="#ff7a2e" stroke-width="2" stroke-dasharray="7 5" opacity=".9"/>
+<path d="M60 90 Q200 70 340 90" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="12"/>
+<g transform="translate(238,126) rotate(-18)">
+ <ellipse cx="0" cy="58" rx="34" ry="8" fill="#000" opacity=".5"/>
+ <path d="M0 -50 C-26 -50 -36 -22 -35 6 C-34 38 -20 56 0 56 C20 56 34 38 35 6 C36 -22 26 -50 0 -50 Z" fill="url(#body)" stroke="#59646c" stroke-width="1.5"/>
+ <path d="M0 -48 L0 -14 M-34 -10 Q0 -22 34 -10" stroke="#050607" stroke-width="2" fill="none"/>
+ <rect x="-5" y="-38" width="10" height="20" rx="5" fill="#0a0c0d" stroke="#ff7a2e" stroke-width="1.5"/>
+ <path d="M-26 34 C-20 52 -8 58 0 58 C8 58 20 52 26 34" fill="none" stroke="#ff7a2e" stroke-width="3" filter="url(#glow2)"/>
+</g>
+<text x="60" y="222" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" fill="#ff7a2e" opacity=".85" letter-spacing="3">CLOTH PAD</text>
+
+</svg>
