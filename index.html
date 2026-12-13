@@ -64,8 +64,8 @@ h2 em{font-style:normal;color:var(--neon)}
 .tab[aria-pressed="true"]{background:var(--neon);color:#04140b;border-color:var(--neon);box-shadow:0 0 16px rgba(57,255,136,.35)}
 
 /* grid */
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch}
+@media(min-width:1120px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
 .card{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"badge main" "cta cta";align-items:center;gap:12px 14px;
   padding:14px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
   border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.35);
@@ -74,25 +74,34 @@ h2 em{font-style:normal;color:var(--neon)}
 .card:hover{transform:translateY(-3px);border-color:rgba(57,255,136,.55);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 30px rgba(57,255,136,.16)}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.badge{--bc:#39ff88;grid-area:badge;width:76px;min-height:76px;border-radius:18px;display:none;flex-direction:column;align-items:center;justify-content:center;
+.badge{--bc:#39ff88;grid-area:badge;width:96px;min-height:96px;border-radius:18px;display:none;flex-direction:column;align-items:center;justify-content:center;
   gap:4px;padding:6px 4px;text-align:center;color:var(--bc);background:rgba(0,0,0,.35);border:1px solid var(--bc);
   box-shadow:0 0 18px -3px var(--bc),inset 0 0 14px -6px var(--bc)}
 .badge.hot{--bc:#ff6a2b}.badge.best{--bc:#ffd24a}.badge.creator{--bc:#b48cff}.badge.pro{--bc:#5ab4ff}.badge.tiny{--bc:#00e5a0}
 .card.noimg .badge{display:flex}
-.thumbwrap{grid-area:badge;width:84px;height:84px;border-radius:16px;background:#fff;display:grid;place-items:center;padding:6px;overflow:hidden;
+.thumbwrap{grid-area:badge;width:96px;height:96px;border-radius:16px;background:#fff;display:grid;place-items:center;padding:6px;overflow:hidden;
   box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.4)}
 .thumbwrap img{width:100%;height:100%;object-fit:contain;display:block}
 .card.noimg .thumbwrap{display:none}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.dealtag{--bc:#39ff88;font-size:.68rem;font-weight:800;letter-spacing:.03em;color:var(--bc);border:1px solid var(--bc);border-radius:999px;
-  padding:2px 9px;background:rgba(0,0,0,.3);box-shadow:0 0 10px -3px var(--bc)}
+.meta{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;max-width:100%;min-width:0}
+.dealtag{--bc:#39ff88;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.64rem;font-weight:800;letter-spacing:.02em;color:var(--bc);border:1px solid var(--bc);border-radius:999px;
+  padding:2px 8px;background:rgba(0,0,0,.3);box-shadow:0 0 10px -3px var(--bc)}
 .dealtag.hot{--bc:#ff6a2b}.dealtag.best{--bc:#ffd24a}.dealtag.creator{--bc:#b48cff}.dealtag.pro{--bc:#5ab4ff}.dealtag.tiny{--bc:#00e5a0}
 .card.noimg .dealtag{display:none}
+@media(max-width:420px){
+  .card{padding:12px;gap:10px 12px}
+  .dealtag{font-size:.6rem;padding:2px 7px;letter-spacing:.01em}
+  .tier{font-size:.68rem;padding:2px 9px}
+}
+@media(max-width:359px){
+  .thumbwrap,.badge{width:72px;height:72px;min-height:72px}
+  .card{padding:10px;gap:8px 10px}
+}
 .badge .ico{font-size:1.6rem;line-height:1;filter:drop-shadow(0 0 6px var(--bc))}
 .badge .lbl{font-size:.54rem;font-weight:800;letter-spacing:.05em;line-height:1.15;text-transform:uppercase;text-shadow:0 0 8px var(--bc)}
 .main{grid-area:main;min-width:0;display:grid;gap:6px;justify-items:start}
-.main h3{font-size:1.02rem;line-height:1.25;font-weight:800}
-.tier{font-size:.74rem;font-weight:800;color:var(--neon);border:1px solid rgba(57,255,136,.6);border-radius:999px;padding:2px 10px;
+.main h3{font-size:1.02rem;line-height:1.25;font-weight:800;max-width:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.tier{flex:none;white-space:nowrap;font-size:.72rem;font-weight:800;color:var(--neon);border:1px solid rgba(57,255,136,.6);border-radius:999px;padding:2px 10px;
   background:rgba(57,255,136,.08)}
 .price{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
 .old{color:#8a9a92;text-decoration:line-through;font-size:.9rem}
@@ -101,7 +110,7 @@ h2 em{font-style:normal;color:var(--neon)}
   background:linear-gradient(135deg,#ff4d4d,#ff8a2b);box-shadow:0 0 10px rgba(255,90,60,.45)}
 .pricenote{margin-top:14px;text-align:center;font-size:.78rem;color:var(--muted)}
 .hl{font-size:.86rem;color:#b9d0c4}
-.go{grid-area:cta;width:100%;white-space:nowrap}
+.go{grid-area:cta;width:100%;white-space:nowrap;align-self:center;justify-self:end}
 @media(min-width:520px){
   .card{grid-template-columns:auto 1fr auto;grid-template-areas:"badge main cta"}
   .go{width:auto;min-width:128px}
@@ -247,7 +256,7 @@ const AMAZON_TAG = "YOUR_TAG-20";
    badge:  "<emoji> LABEL" in the glowing tile on the left.
    tiny:   true puts it in the Tiny America Picks tab.
    highlight: one punchy benefit line shown on the card.
-   thumb:  filename in ./images/ shown as the 84x84 thumbnail. If it is missing or
+   thumb:  filename in ./images/ shown as the 96x96 thumbnail. If it is missing or
            fails to load, the glowing colored badge tile shows instead.
    ===================================================================== */
 const PRICES_UPDATED = "Dec 13, 2026";
@@ -372,6 +381,7 @@ const TABS = [
   { id: "under15", label: "Under $15", test: p => p.tier <= 15 },
   { id: "under25", label: "Under $25", test: p => p.tier <= 25 },
   { id: "under35", label: "Under $35", test: p => p.tier <= 35 },
+  { id: "under40", label: "Under $40", test: p => p.tier <= 40 },
   { id: "tiny", label: "Tiny America Picks", test: p => p.tiny }
 ];
 
@@ -393,10 +403,10 @@ function renderProducts() {
     const [ico, ...lbl] = (p.badge || "💎 BUDGET PICK").split(" ");
     return `
     <article class="card${p.thumb ? "" : " noimg"}" style="animation-delay:${i * 45}ms">
-      <div class="thumbwrap">${p.thumb ? `<img src="./images/${encodeURIComponent(p.thumb)}" alt="${esc(p.name)}" width="84" height="84" loading="lazy">` : ""}</div>
+      <div class="thumbwrap">${p.thumb ? `<img src="./images/${encodeURIComponent(p.thumb)}" alt="${esc(p.name)}" width="96" height="96" loading="lazy">` : ""}</div>
       <div class="badge ${p.badgeClass}"><span class="ico">${ico}</span><span class="lbl">${esc(lbl.join(" "))}</span></div>
       <div class="main">
-        <h3>${esc(p.name)}</h3>
+        <h3 title="${esc(p.name)}">${esc(p.name)}</h3>
         <div class="meta"><span class="dealtag ${p.badgeClass}">${esc(p.badge || "💎 BUDGET PICK")}</span><span class="tier">Under $${p.tier}</span></div>
         <div class="price">
           ${p.oldPrice ? `<s class="old" aria-label="Original price">${esc(p.oldPrice)}</s>` : ""}
