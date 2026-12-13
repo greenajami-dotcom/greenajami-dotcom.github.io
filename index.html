@@ -70,7 +70,7 @@ h2 em{font-style:normal;color:var(--neon)}
   padding:14px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
   border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.35);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  transition:transform .2s,box-shadow .25s,border-color .2s;animation:pop .35s ease both}
+  transition:transform .2s,box-shadow .25s,border-color .2s;animation:pop .35s ease backwards}
 .card:hover{transform:translateY(-3px);border-color:rgba(57,255,136,.55);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 30px rgba(57,255,136,.16)}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -111,6 +111,13 @@ h2 em{font-style:normal;color:var(--neon)}
 .pricenote{margin-top:14px;text-align:center;font-size:.78rem;color:var(--muted)}
 .hl{font-size:.86rem;color:#b9d0c4}
 .go{grid-area:cta;width:100%;white-space:nowrap;align-self:center;justify-self:end}
+/* Whole card is the link: the button's ::after stretches over the entire card (thumbnail, title, text).
+   Keep .go un-transformed so the overlay always sizes to the card. */
+.go::after{content:"";position:absolute;inset:0;border-radius:20px;z-index:1}
+.go:hover,.go:active{transform:none}
+.go:focus-visible{outline:none}
+.go:focus-visible::after{outline:2px solid var(--neon);outline-offset:-2px}
+.card{cursor:pointer}
 @media(min-width:520px){
   .card{grid-template-columns:auto 1fr auto;grid-template-areas:"badge main cta"}
   .go{width:auto;min-width:128px}
@@ -187,7 +194,7 @@ footer nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-to
 
   <section id="tiny-america" aria-labelledby="ta-title">
     <h2 id="ta-title">Tiny America <em>State Tracker</em></h2>
-    <p class="sub">Every state I've covered so far. Which one's next?</p>
+    <p class="sub">States featured in the series so far. Which one's next?</p>
 
     <div class="panel">
       <div class="progress">
@@ -371,7 +378,7 @@ function amazonLink(p) {
 }
 
 /* TINY AMERICA — add a state here when a new one goes live */
-const LIVE_STATES = ["California","Nevada","Colorado","Missouri","Texas","Michigan","Tennessee","Kentucky","Florida","New York"];
+const LIVE_STATES = ["California","Nevada","Michigan","Tennessee","Kentucky","Missouri","Colorado"];
 
 /* ===== Everything below is app logic; no need to edit ===== */
 const ALL_STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
