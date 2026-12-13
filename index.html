@@ -74,10 +74,20 @@ h2 em{font-style:normal;color:var(--neon)}
 .card:hover{transform:translateY(-3px);border-color:rgba(57,255,136,.55);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 30px rgba(57,255,136,.16)}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.badge{--bc:#39ff88;grid-area:badge;width:76px;min-height:76px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+.badge{--bc:#39ff88;grid-area:badge;width:76px;min-height:76px;border-radius:18px;display:none;flex-direction:column;align-items:center;justify-content:center;
   gap:4px;padding:6px 4px;text-align:center;color:var(--bc);background:rgba(0,0,0,.35);border:1px solid var(--bc);
   box-shadow:0 0 18px -3px var(--bc),inset 0 0 14px -6px var(--bc)}
 .badge.hot{--bc:#ff6a2b}.badge.best{--bc:#ffd24a}.badge.creator{--bc:#b48cff}.badge.pro{--bc:#5ab4ff}.badge.tiny{--bc:#00e5a0}
+.card.noimg .badge{display:flex}
+.thumbwrap{grid-area:badge;width:84px;height:84px;border-radius:16px;background:#fff;display:grid;place-items:center;padding:6px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.4)}
+.thumbwrap img{width:100%;height:100%;object-fit:contain;display:block}
+.card.noimg .thumbwrap{display:none}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dealtag{--bc:#39ff88;font-size:.68rem;font-weight:800;letter-spacing:.03em;color:var(--bc);border:1px solid var(--bc);border-radius:999px;
+  padding:2px 9px;background:rgba(0,0,0,.3);box-shadow:0 0 10px -3px var(--bc)}
+.dealtag.hot{--bc:#ff6a2b}.dealtag.best{--bc:#ffd24a}.dealtag.creator{--bc:#b48cff}.dealtag.pro{--bc:#5ab4ff}.dealtag.tiny{--bc:#00e5a0}
+.card.noimg .dealtag{display:none}
 .badge .ico{font-size:1.6rem;line-height:1;filter:drop-shadow(0 0 6px var(--bc))}
 .badge .lbl{font-size:.54rem;font-weight:800;letter-spacing:.05em;line-height:1.15;text-transform:uppercase;text-shadow:0 0 8px var(--bc)}
 .main{grid-area:main;min-width:0;display:grid;gap:6px;justify-items:start}
@@ -237,6 +247,8 @@ const AMAZON_TAG = "YOUR_TAG-20";
    badge:  "<emoji> LABEL" in the glowing tile on the left.
    tiny:   true puts it in the Tiny America Picks tab.
    highlight: one punchy benefit line shown on the card.
+   thumb:  filename in ./images/ shown as the 84x84 thumbnail. If it is missing or
+           fails to load, the glowing colored badge tile shows instead.
    ===================================================================== */
 const PRICES_UPDATED = "Dec 13, 2026";
 
@@ -245,6 +257,7 @@ const PRODUCTS = [
     oldPrice: "$29.99", salePrice: "$19.99",
     id: "g203", name: "Logitech G203 Wired Gaming Mouse", tier: 20,
     url: "https://www.amazon.com/dp/B07YN82X3B",
+    thumb: "61oE1NouXuL._AC_SL1500_.jpg",
     badge: "🎮 ROBLOX PICK", badgeClass: "", tiny: false, tags: ["mouse", "rgb", "wired", "roblox", "bedwars"],
     highlight: "8,000 DPI + RGB for Roblox & BedWars."
   },
@@ -252,6 +265,7 @@ const PRODUCTS = [
     oldPrice: "$14.99", salePrice: "$10.99",
     id: "strip", name: "Govee 16.4ft RGBIC LED Strip Lights", tier: 15,
     url: "https://www.amazon.com/dp/B0991Q94KP",
+    thumb: "71tjdZg28vL._AC_SX679_.jpg",
     badge: "🔥 HOT DEAL", badgeClass: "hot", tiny: true, tags: ["rgb", "lighting", "desk", "led", "backlight"],
     highlight: "Music-sync RGB that turns your room into a studio."
   },
@@ -259,6 +273,7 @@ const PRODUCTS = [
     oldPrice: "$35.99", salePrice: "$21.99",
     id: "bengoo", name: "BENGOO G9000 Stereo Gaming Headset", tier: 25,
     url: "https://www.amazon.com/dp/B01H6GUCCQ",
+    thumb: "61CGHv6kmWL._AC_SY300_SX300_QL70_FMwebp_.webp",
     badge: "⭐ BEST SELLER", badgeClass: "best", tiny: false, tags: ["headset", "audio", "mic", "led", "budget"],
     highlight: "Surround-style sound, LED earcups & a noise-reducing mic."
   },
@@ -266,6 +281,7 @@ const PRODUCTS = [
     oldPrice: "$24.99", salePrice: "$16.99",
     id: "m602", name: "Redragon M602 Wired RGB Gaming Mouse", tier: 20,
     url: "https://www.amazon.com/dp/B011HMDZ0Q",
+    thumb: "614timipKAL._AC_SL1500_.jpg",
     badge: "🔥 HOT DEAL", badgeClass: "hot", tiny: false, tags: ["mouse", "rgb", "wired", "programmable"],
     highlight: "7,200 DPI, 7 programmable buttons & wild RGB."
   },
@@ -273,6 +289,7 @@ const PRODUCTS = [
     oldPrice: "$36.99", salePrice: "$29.99",
     id: "fifine", name: "FIFINE AmpliGame A6V RGB USB Gaming Microphone", tier: 35,
     url: "https://www.amazon.com/dp/B09JG62KDJ",
+    thumb: "71WXVepOnFL._AC_SY300_SX300_QL70_FMwebp_.webp",
     badge: "🎙️ CREATOR PICK", badgeClass: "creator", tiny: true, tags: ["mic", "usb", "rgb", "streaming", "voiceover", "roblox"],
     highlight: "Plug-and-play RGB gaming mic with tap-to-mute for crisp Roblox voiceovers."
   },
@@ -280,6 +297,7 @@ const PRODUCTS = [
     oldPrice: "$14.99", salePrice: "$9.99",
     id: "qck", name: "SteelSeries QcK Gaming Mouse Pad", tier: 15,
     url: "https://www.amazon.com/dp/B000UEZ36W",
+    thumb: "51qtafoaixL._AC_SX679_.jpg",
     badge: "💎 BUDGET PICK", badgeClass: "", tiny: false, tags: ["mouse pad", "cloth", "desk", "budget"],
     highlight: "Smooth cloth surface for steady, accurate aim."
   },
@@ -287,6 +305,7 @@ const PRODUCTS = [
     oldPrice: "$29.99", salePrice: "$21.99",
     id: "deathadder", name: "Razer DeathAdder Essential Gaming Mouse", tier: 25,
     url: "https://www.amazon.com/dp/B094PS5RZQ",
+    thumb: "8189uwDnMkL._AC_SY300_SX300_QL70_FMwebp_.webp",
     badge: "🎯 PRO PICK", badgeClass: "pro", tiny: false, tags: ["mouse", "wired", "ergonomic", "razer"],
     highlight: "Iconic ergonomic shape for long sessions."
   },
@@ -294,6 +313,7 @@ const PRODUCTS = [
     oldPrice: "$54.99", salePrice: "$39.99",
     id: "bars", name: "Govee Smart Light Bar RGBICWW (2-Pack)", tier: 40,
     url: "https://www.amazon.com/dp/B098PBWZNT",
+    thumb: "61aWV3f1QvL._AC_SX679_PIbundle-2,TopRight,0,0_SH20_.jpg",
     badge: "💡 TINY AMERICA PICK", badgeClass: "tiny", tiny: true, tags: ["lighting", "rgb", "desk", "light bar", "music sync", "smart"],
     highlight: "Dual RGBICWW desk light bars with music sync & 12 scene modes for instant room glow."
   },
@@ -301,6 +321,7 @@ const PRODUCTS = [
     oldPrice: "$39.99", salePrice: "$29.99",
     id: "k552", name: "Redragon K552 Kumara Mechanical Gaming Keyboard", tier: 35,
     url: "https://www.amazon.com/dp/B016MAK38U",
+    thumb: "71FSIp+tDNL._AC_SX679_.jpg",
     badge: "⌨️ HOT DEAL", badgeClass: "hot", tiny: false, tags: ["keyboard", "mechanical", "led", "backlit", "compact"],
     highlight: "Compact mechanical switches with bright LED backlighting built for fast movement."
   },
@@ -308,6 +329,7 @@ const PRODUCTS = [
     oldPrice: "$49.99", salePrice: "$26.99",
     id: "g305", name: "Logitech G305 LIGHTSPEED Wireless Gaming Mouse", tier: 35,
     url: "https://www.amazon.com/dp/B07CMS5Q6P",
+    thumb: "61ciiEJ7HRL._AC_SX679_.jpg",
     badge: "⚡ WIRELESS PICK", badgeClass: "best", tiny: false, tags: ["mouse", "wireless", "lightspeed", "logitech", "battery"],
     highlight: "Zero-lag HERO 12K wireless gaming mouse with 250-hour battery life, lightweight & fast."
   },
@@ -315,6 +337,7 @@ const PRODUCTS = [
     oldPrice: "$26.99", salePrice: "$18.98",
     id: "deskmat", name: "JIALONG XXL Extended Gaming Desk Mat (35.4\" x 15.7\")", tier: 25,
     url: "https://www.amazon.com/dp/B01LZI6WP6",
+    thumb: "81Qf+8U6LXL._AC_SX679_.jpg",
     badge: "🗺️ DESK UPGRADE", badgeClass: "tiny", tiny: false, tags: ["desk mat", "mouse pad", "xxl", "extended", "stitched"],
     highlight: "Massive full-desk stitched-edge gaming mat for your keyboard and mouse."
   }
@@ -369,11 +392,12 @@ function renderProducts() {
   $("grid").innerHTML = list.length ? list.map((p, i) => {
     const [ico, ...lbl] = (p.badge || "💎 BUDGET PICK").split(" ");
     return `
-    <article class="card" style="animation-delay:${i * 45}ms">
+    <article class="card${p.thumb ? "" : " noimg"}" style="animation-delay:${i * 45}ms">
+      <div class="thumbwrap">${p.thumb ? `<img src="./images/${encodeURIComponent(p.thumb)}" alt="${esc(p.name)}" width="84" height="84" loading="lazy">` : ""}</div>
       <div class="badge ${p.badgeClass}"><span class="ico">${ico}</span><span class="lbl">${esc(lbl.join(" "))}</span></div>
       <div class="main">
         <h3>${esc(p.name)}</h3>
-        <span class="tier">Under $${p.tier}</span>
+        <div class="meta"><span class="dealtag ${p.badgeClass}">${esc(p.badge || "💎 BUDGET PICK")}</span><span class="tier">Under $${p.tier}</span></div>
         <div class="price">
           ${p.oldPrice ? `<s class="old" aria-label="Original price">${esc(p.oldPrice)}</s>` : ""}
           <strong class="sale">${esc(p.salePrice)}</strong>
@@ -385,6 +409,14 @@ function renderProducts() {
     </article>`;
   }).join("") : `<div class="empty">No matches. Try another search or category. 🔍</div>`;
 }
+
+/* If a thumbnail fails to load, show the colored badge tile instead.
+   (error events don't bubble, so listen in the capture phase.) */
+$("grid").addEventListener("error", e => {
+  if (!(e.target instanceof HTMLImageElement)) return;
+  const card = e.target.closest(".card");
+  if (card) card.classList.add("noimg");
+}, true);
 
 function renderBundle() {
   const items = BUNDLE.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
