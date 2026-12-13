@@ -141,10 +141,10 @@ footer nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-to
 <main class="wrap">
   <section id="gear" aria-labelledby="gear-title">
     <h2 id="gear-title">Gear &amp; <em>Picks</em></h2>
-    <p class="sub">Stuff I actually use, recommend, or would buy again.</p>
+    <p class="sub">Budget gaming and desk setup picks, all under $35.</p>
 
     <div class="controls">
-      <input id="search" class="search" type="search" placeholder="Search gear or tags (mouse, mic, RGB…)" aria-label="Search products" autocomplete="off">
+      <input id="search" class="search" type="search" placeholder="Search gear or tags (mouse, RGB, headset…)" aria-label="Search products" autocomplete="off">
       <div class="tabs" id="tabs" role="group" aria-label="Product categories"></div>
     </div>
 
@@ -208,57 +208,57 @@ const AMAZON_TAG = "YOUR_TAG-20";
    your tag added automatically. If a product has no url, it falls back to an
    Amazon search for its "search" text (or name). Prices (~) and ratings are
    approximate, so double-check them on Amazon before you publish.
-   categories: any of "gaming", "creator", "tiny"  ("Under $50" is automatic from price)
+   categories: "gaming", "creator" or "tiny"  (price tabs are automatic from price)
    badge: "BEST VALUE" | "CREATOR PICK" | "UNDER $30" | ""  (none)
    ===================================================================== */
 const PRODUCTS = [
   {
-    name: "Logitech G Pro X Superlight", art: "mouse", price: 129, rating: 4.6,
-    url: "https://www.amazon.com/dp/B087LXCTFJ",
-    categories: ["gaming"], badge: "", tags: ["mouse", "wireless", "fps", "esports"],
-    pros: ["Under 63g, super light", "Pro-grade HERO sensor"], cons: ["Premium price"]
+    name: "Logitech G203 Wired Gaming Mouse", art: "mouse", price: 25, rating: 4.6,
+    url: "https://www.amazon.com/dp/B07YN82X3B",
+    categories: ["gaming"], badge: "BEST VALUE", tags: ["mouse", "rgb", "wired", "roblox"],
+    pros: ["Reliable 8,000 DPI sensor", "Customizable RGB lighting"], cons: ["Wired only"]
   },
   {
-    name: "Elgato Wave:3 USB Mic", art: "mic", price: 110, rating: 4.5,
-    url: "https://www.amazon.com/dp/B088HHWC47",
-    categories: ["creator", "tiny"], badge: "CREATOR PICK", tags: ["mic", "usb", "streaming", "voiceover"],
-    pros: ["Clipguard stops audio clipping", "Wave Link mixing software"], cons: ["Not the cheapest mic"]
-  },
-  {
-    name: "Keychron K2 Wireless Keyboard", art: "keyboard", price: 89, rating: 4.4,
-    url: "https://www.amazon.com/dp/B07QBPDW70",
-    categories: ["gaming", "creator"], badge: "BEST VALUE", tags: ["keyboard", "mechanical", "bluetooth", "compact"],
-    pros: ["Compact 75% layout", "Bluetooth + wired, Mac/Win"], cons: ["Thick-ish chassis"]
-  },
-  {
-    name: "Govee RGBIC LED Strip Lights", art: "strip", price: 28, rating: 4.4,
+    name: "Govee RGBIC LED Strip Lights", art: "strip", price: 20, rating: 4.4,
     url: "https://www.amazon.com/dp/B0991Q94KP",
     categories: ["gaming", "creator", "tiny"], badge: "UNDER $30", tags: ["rgb", "lighting", "desk", "led", "backlight"],
     pros: ["Multi-color zones per strip", "App + music sync"], cons: ["Adhesive can weaken"]
   },
   {
-    name: "HyperX Cloud III Headset", art: "headset", price: 99, rating: 4.6,
-    url: "https://www.amazon.com/dp/B0C3BV19Q3",
-    categories: ["gaming"], badge: "BEST VALUE", tags: ["headset", "audio", "comfort", "mic"],
-    pros: ["Very comfy memory foam", "Durable aluminum frame"], cons: ["Wired only"]
+    name: "Razer DeathAdder Essential Mouse", art: "mouse", price: 25, rating: 4.5,
+    url: "https://www.amazon.com/dp/B094PS5RZQ",
+    categories: ["gaming"], badge: "", tags: ["mouse", "wired", "ergonomic", "razer"],
+    pros: ["Comfy ergonomic shape", "Fast, accurate sensor"], cons: ["Basic software"]
   },
   {
-    name: "Elgato Stream Deck MK.2", art: "deck", price: 150, rating: 4.7,
-    url: "https://www.amazon.com/dp/B09738CV2G",
-    categories: ["creator"], badge: "CREATOR PICK", tags: ["stream deck", "macros", "streaming", "shortcuts"],
-    pros: ["15 customizable LCD keys", "Great for OBS and editing"], cons: ["Pricey for a macro pad"]
+    name: "Fifine K669B USB Condenser Mic", art: "mic", price: 29, rating: 4.4,
+    url: "https://www.amazon.com/dp/B06XCKGL2G",
+    categories: ["creator", "tiny"], badge: "CREATOR PICK", tags: ["mic", "usb", "streaming", "voiceover", "budget"],
+    pros: ["Plug and play, no driver", "Clear voice for Shorts"], cons: ["Picks up room echo"]
   },
   {
-    name: "Razer Seiren Mini Mic", art: "minimic", price: 40, rating: 4.3,
-    url: "https://www.amazon.com/dp/B08HH314JB",
-    categories: ["creator", "tiny"], badge: "", tags: ["mic", "usb", "compact", "budget", "streaming"],
-    pros: ["Tiny footprint, plug and play", "Solid sound for the price"], cons: ["No gain knob"]
+    name: "Large Extended RGB Gaming Mouse Pad", art: "pad", price: 16, rating: 4.6,
+    url: "https://www.amazon.com/dp/B07GSXJZSV",
+    categories: ["gaming", "creator"], badge: "UNDER $30", tags: ["mouse pad", "rgb", "desk", "extended"],
+    pros: ["Fits mouse and keyboard", "Glowing RGB edge"], cons: ["Needs a USB port for lights"]
   },
   {
-    name: "BenQ ScreenBar Monitor Light", art: "bar", price: 109, rating: 4.6,
-    url: "https://www.amazon.com/dp/B076VNFZJG",
-    categories: ["creator", "tiny"], badge: "", tags: ["lighting", "monitor", "desk", "no glare"],
-    pros: ["No screen glare", "Auto-dimming sensor"], cons: ["Needs a flat-top monitor"]
+    name: "KTRIO Large Gaming Mouse Pad", art: "pad", price: 12, rating: 4.6,
+    url: "https://www.amazon.com/dp/B0788L3R4S",
+    categories: ["gaming", "creator"], badge: "BEST VALUE", tags: ["mouse pad", "desk", "budget", "large"],
+    pros: ["Smooth, stitched edges", "Non-slip rubber base"], cons: ["No lighting"]
+  },
+  {
+    name: "Govee Smart LED Light Bars", art: "bars", price: 35, rating: 4.4,
+    url: "https://www.amazon.com/dp/B08MZRD646",
+    categories: ["gaming", "creator", "tiny"], badge: "", tags: ["lighting", "rgb", "desk", "backlight", "smart"],
+    pros: ["Syncs with music and games", "Adds a pro look to filming"], cons: ["Needs a nearby outlet"]
+  },
+  {
+    name: "BENGOO G9000 Stereo Gaming Headset", art: "headset", price: 22, rating: 4.3,
+    url: "https://www.amazon.com/dp/B01H6GUCCQ",
+    categories: ["gaming"], badge: "UNDER $30", tags: ["headset", "audio", "mic", "budget", "roblox"],
+    pros: ["Soft ear cushions", "Noise-reducing mic"], cons: ["Plastic build"]
   }
 ];
 
@@ -266,12 +266,10 @@ const PRODUCTS = [
 const ART = {
   mouse:   '<path d="M32 8c-9 0-16 7-16 16v18c0 9 7 14 16 14s16-5 16-14V24c0-9-7-16-16-16z"/><path d="M32 8v20M16 28h32"/>',
   mic:     '<rect x="22" y="6" width="20" height="30" rx="10"/><path d="M14 30c0 10 8 16 18 16s18-6 18-16M32 46v10M22 58h20M26 16h12M26 22h12"/>',
-  keyboard:'<rect x="4" y="16" width="56" height="32" rx="5"/><path d="M12 25h4M20 25h4M28 25h4M36 25h4M44 25h4M12 33h4M20 33h4M28 33h4M36 33h4M44 33h4M18 41h28"/>',
   strip:   '<path d="M6 44c10-22 20 12 30-8s16-12 22-6"/><circle cx="10" cy="40" r="3"/><circle cx="26" cy="38" r="3"/><circle cx="42" cy="30" r="3"/><circle cx="56" cy="24" r="3"/><path d="M6 52h52" opacity=".4"/>',
   headset: '<path d="M12 36V30a20 20 0 0 1 40 0v6"/><rect x="8" y="34" width="10" height="16" rx="4"/><rect x="46" y="34" width="10" height="16" rx="4"/><path d="M52 50c0 6-6 8-14 8"/>',
-  deck:    '<rect x="6" y="10" width="52" height="44" rx="6"/><rect x="14" y="18" width="10" height="9" rx="2"/><rect x="27" y="18" width="10" height="9" rx="2"/><rect x="40" y="18" width="10" height="9" rx="2"/><rect x="14" y="31" width="10" height="9" rx="2"/><rect x="27" y="31" width="10" height="9" rx="2"/><rect x="40" y="31" width="10" height="9" rx="2"/>',
-  minimic: '<rect x="25" y="8" width="14" height="26" rx="7"/><path d="M18 28c0 8 6 12 14 12s14-4 14-12M32 40v8M22 52h20"/>',
-  bar:     '<rect x="6" y="8" width="52" height="26" rx="3"/><path d="M12 42h40"/><path d="M20 46l-6 8M32 46v8M44 46l6 8" opacity=".6"/>'
+  pad:     '<rect x="4" y="14" width="56" height="36" rx="6"/><rect x="40" y="22" width="10" height="16" rx="5"/><path d="M40 30h10M12 22h18M12 30h12" opacity=".6"/>',
+  bars:    '<rect x="12" y="8" width="8" height="48" rx="4"/><rect x="44" y="8" width="8" height="48" rx="4"/><path d="M26 20h12M26 32h12M26 44h12" opacity=".5"/>'
 };
 
 /* Build the Amazon link: your product URL (or an Amazon search) + your tag */
@@ -289,9 +287,9 @@ const ALL_STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colora
 
 const TABS = [
   { id: "all", label: "All", test: () => true },
-  { id: "gaming", label: "Gaming Gear", test: p => p.categories.includes("gaming") },
-  { id: "creator", label: "Creator Setup", test: p => p.categories.includes("creator") },
-  { id: "under50", label: "Under $50", test: p => p.price < 50 },
+  { id: "under15", label: "Under $15", test: p => p.price <= 15 },
+  { id: "under25", label: "Under $25", test: p => p.price <= 25 },
+  { id: "under35", label: "Under $35", test: p => p.price <= 35 },
   { id: "tiny", label: "Tiny America Picks", test: p => p.categories.includes("tiny") }
 ];
 const BADGE_CLASS = { "BEST VALUE": "", "CREATOR PICK": "creator", "UNDER $30": "under" };
