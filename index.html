@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GreenbeenPlays Gear &amp; Picks (@GreenbeenPlays9)</title>
+<meta name="description" content="Gaming gear, creator setup picks and the Tiny America state tracker from GreenbeenPlays.">
+<meta name="theme-color" content="#0b1210">
+<style>
+:root{
+  --bg:#0b1210; --bg2:#101b17; --card:#14211c; --card2:#1a2b24; --line:#24382f;
+  --text:#e8f5ee; --muted:#8fa89c; --neon:#39ff88; --neon2:#00e5a0; --warn:#ffd24a; --bad:#ff7a7a;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(900px 500px at 80% -10%,rgba(57,255,136,.12),transparent 60%),var(--bg);
+  color:var(--text);line-height:1.5;min-height:100vh;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+a{color:var(--neon);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+/* disclosure */
+.disclosure{background:#0e1a15;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--muted);text-align:center;padding:8px 12px}
+.disclosure strong{color:var(--neon)}
+
+/* header */
+header{padding:36px 0 24px;text-align:center}
+.logo{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:18px;font-size:2rem;
+  background:linear-gradient(135deg,var(--neon),var(--neon2));color:#04140b;margin-bottom:12px;
+  box-shadow:0 0 28px rgba(57,255,136,.45)}
+h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.1;letter-spacing:-.02em}
+h1 span{color:var(--neon);text-shadow:0 0 18px rgba(57,255,136,.45)}
+.handle{color:var(--muted);margin-top:6px}
+.socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;
+  font-weight:700;font-size:.95rem;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;
+  transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;text-decoration:none!important;font-family:inherit}
+.btn:hover{transform:translateY(-2px);border-color:var(--neon);box-shadow:0 6px 22px rgba(57,255,136,.2)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(135deg,var(--neon),var(--neon2));color:#04140b;border:0}
+.btn.primary:hover{box-shadow:0 8px 28px rgba(57,255,136,.45)}
+
+/* sections */
+section{padding:28px 0}
+h2{font-size:1.5rem;margin-bottom:4px}
+h2 em{font-style:normal;color:var(--neon)}
+.sub{color:var(--muted);margin-bottom:18px;font-size:.95rem}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 80%,transparent);padding:10px 0 14px}
+.search{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);
+  padding:0 16px;font-size:1rem;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+.search:focus,.field:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(57,255,136,.18)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  font-weight:600;cursor:pointer;font-family:inherit;font-size:.9rem;transition:all .2s}
+.tab:hover{color:var(--text);border-color:var(--neon)}
+.tab[aria-pressed="true"]{background:var(--neon);color:#04140b;border-color:var(--neon);box-shadow:0 0 16px rgba(57,255,136,.35)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:transform .2s,box-shadow .25s,border-color .2s;animation:pop .35s ease both}
+.card:hover{transform:translateY(-4px);border-color:var(--neon);box-shadow:0 12px 32px rgba(57,255,136,.14)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.thumb{position:relative;height:130px;display:grid;place-items:center;font-size:3.4rem;
+  background:linear-gradient(135deg,var(--card2),#0e1814);border-bottom:1px solid var(--line);transition:transform .3s}
+.card:hover .thumb span{transform:scale(1.12) rotate(-3deg)}
+.thumb span{transition:transform .3s;display:inline-block}
+.badge{position:absolute;top:10px;left:10px;font-size:.68rem;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;
+  background:var(--neon);color:#04140b}
+.badge.creator{background:#b48cff}
+.badge.under{background:var(--warn)}
+.body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:1.08rem;line-height:1.25}
+.rating{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
+.stars{color:var(--warn);letter-spacing:1px}
+.list{list-style:none;font-size:.88rem;display:grid;gap:3px}
+.list li::before{display:inline-block;width:1.2em;font-weight:800}
+.pro::before{content:"+";color:var(--neon)}
+.con::before{content:"–";color:var(--bad)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.7rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px}
+.price{font-size:1.5rem;font-weight:800;color:var(--neon)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+
+/* tiny america */
+.panel{background:linear-gradient(160deg,var(--card),#0f1a15);border:1px solid var(--line);border-radius:20px;padding:20px}
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.bar{flex:1;height:10px;background:var(--bg2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),var(--neon2));box-shadow:0 0 12px var(--neon);transition:width 1s ease}
+.count{font-weight:800;color:var(--neon);white-space:nowrap}
+.states{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:600px){.states{grid-template-columns:repeat(5,1fr)}}
+.state{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);
+  font-size:.9rem;font-weight:600;transition:transform .15s,border-color .2s}
+.state:hover{transform:translateY(-2px);border-color:var(--neon)}
+.state b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--neon);color:#04140b;font-size:.7rem;flex:none}
+.request{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}
+.request h3{margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.field{flex:1 1 200px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);padding:0 14px;font-size:1rem;font-family:inherit;outline:none}
+.preview{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px dashed var(--neon);font-family:ui-monospace,Menlo,monospace;font-size:.9rem;word-break:break-word}
+.msg{min-height:1.4em;margin-top:8px;font-size:.88rem;color:var(--neon)}
+.msg.err{color:var(--bad)}
+.hint{font-size:.78rem;color:var(--muted);margin-top:6px}
+
+footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 40px;text-align:center;color:var(--muted);font-size:.85rem}
+footer .disc{max-width:620px;margin:0 auto 12px;color:var(--text)}
+footer nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="disclosure" role="note">
+  <strong>Disclosure:</strong> As an affiliate, I earn a small commission from qualifying purchases at no extra cost to you.
+</div>
+
+<header class="wrap">
+  <div class="logo" aria-hidden="true">🎮</div>
+  <h1><span>GreenbeenPlays</span> Gear &amp; Picks</h1>
+  <p class="handle">@GreenbeenPlays9</p>
+  <div class="socials">
+    <a class="btn primary" href="https://www.youtube.com/@GreenbeenPlays9" target="_blank" rel="noopener">▶ YouTube</a>
+    <a class="btn" href="https://www.tiktok.com/@greenbeen972" target="_blank" rel="noopener">♪ TikTok @greenbeen972</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="gear" aria-labelledby="gear-title">
+    <h2 id="gear-title">Gear &amp; <em>Picks</em></h2>
+    <p class="sub">Stuff I actually use, recommend, or would buy again.</p>
+
+    <div class="controls">
+      <input id="search" class="search" type="search" placeholder="Search gear or tags (mouse, mic, RGB…)" aria-label="Search products" autocomplete="off">
+      <div class="tabs" id="tabs" role="group" aria-label="Product categories"></div>
+    </div>
+
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </section>
+
+  <section id="tiny-america" aria-labelledby="ta-title">
+    <h2 id="ta-title">Tiny America <em>State Tracker</em></h2>
+    <p class="sub">Every state I've covered so far. Which one's next?</p>
+
+    <div class="panel">
+      <div class="progress">
+        <div class="bar"><i id="bar"></i></div>
+        <div class="count" id="count"></div>
+      </div>
+      <div class="states" id="states"></div>
+
+      <div class="request">
+        <h3>Request the next state 🗺️</h3>
+        <p class="sub" style="margin-bottom:0">Pick a state, copy the comment, and paste it on my latest video.</p>
+        <div class="row">
+          <input id="stateInput" class="field" list="stateList" placeholder="Type a state (e.g. Ohio)" aria-label="State to request" autocomplete="off">
+          <datalist id="stateList"></datalist>
+          <button class="btn primary" id="copyBtn" type="button">📋 Copy comment</button>
+        </div>
+        <div class="preview" id="preview"></div>
+        <div class="msg" id="msg" role="status"></div>
+        <div class="row" style="margin-top:4px">
+          <a class="btn" href="https://www.youtube.com/@GreenbeenPlays9/shorts" target="_blank" rel="noopener">Paste on YouTube Shorts</a>
+          <a class="btn" href="https://www.tiktok.com/@greenbeen972" target="_blank" rel="noopener">Paste on TikTok</a>
+        </div>
+        <p class="hint">Copy first, then tap a button to open my latest video and paste in the comments.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disc"><strong>Disclosure:</strong> As an affiliate, I earn a small commission from qualifying purchases at no extra cost to you.</p>
+    <p>© <span id="year"></span> GreenbeenPlays · Prices and ratings are placeholders and may change.</p>
+    <nav>
+      <a href="https://www.youtube.com/@GreenbeenPlays9" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@greenbeen972" target="_blank" rel="noopener">TikTok</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   PRODUCT DATA — EDIT HERE
+   To add your real affiliate links, replace each  link: "#"  below.
+   Each product has a "// REPLACE_WITH_AFFILIATE_LINK" comment on that line.
+   categories: any of "gaming", "creator", "tiny"  ("Under $50" is automatic from price)
+   badge: "BEST VALUE" | "CREATOR PICK" | "UNDER $30" | "" (none)
+   ===================================================================== */
+const PRODUCTS = [
+  {
+    name: "Wireless Gaming Mouse", icon: "🖱️", price: 39.99, rating: 4.6, reviews: 2184,
+    categories: ["gaming"], badge: "BEST VALUE", tags: ["mouse", "wireless", "fps"],
+    pros: ["Lightweight, 60-hour battery", "Low-latency 2.4GHz"], cons: ["Software is basic"],
+    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+  },
+  {
+    name: "RGB LED Desk Strip (16ft)", icon: "💡", price: 24.99, rating: 4.4, reviews: 5310,
+    categories: ["gaming", "creator"], badge: "UNDER $30", tags: ["rgb", "lighting", "desk", "led"],
+    pros: ["App + remote control", "Music sync mode"], cons: ["Adhesive can weaken"],
+    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+  },
+  {
+    name: "USB Condenser Microphone", icon: "🎙️", price: 49.99, rating: 4.5, reviews: 3927,
+    categories: ["creator"], badge: "CREATOR PICK", tags: ["mic", "usb", "streaming", "voiceover"],
+    pros: ["Crisp plug-and-play audio", "Mute button + gain knob"], cons: ["Picks up room echo"],
+    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+  },
+  {
+    name: "Mechanical Keyboard (Hot-Swap)", icon: "⌨️", price: 69.99, rating: 4.7, reviews: 1642,
+    categories: ["gaming", "creator"], badge: "", tags: ["keyboard", "mechanical", "hot-swap"],
+    pros: ["Swap switches without soldering", "Satisfying typing sound"], cons: ["A bit loud for calls"],
+    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+  },
+  {
+    name: "Phone Tripod with Ring Light", icon: "📱", price: 27.99, rating: 4.3, reviews: 8750,
+    categories: ["creator", "tiny"], badge: "UNDER $30", tags: ["tripod", "ring light", "tiktok", "shorts"],
+    pros: ["Perfect for filming Shorts", "Extends to 60 inches"], cons: ["Light is a little cool-toned"],
+    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+  },
+  {
+    name: "Gaming Headset with Mic", icon: "🎧", price: 44.99, rating: 4.4, reviews: 4096,
+    categories: ["gaming"], badge: "BEST VALUE", tags: ["headset", "audio", "surround"],
+    pros: ["Comfortable memory-foam pads", "Detachable mic"], cons: ["Plastic build"],
+    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+  },
+  {
+    name: "Mini Display Shelf Set", icon: "🏠", price: 18.99, rating: 4.5, reviews: 1203,
+    categories: ["creator", "tiny"], badge: "UNDER $30", tags: ["tiny", "miniature", "display", "shelf"],
+    pros: ["Great for tiny-scene builds", "Easy tool-free setup"], cons: ["Small weight limit"],
+    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+  },
+  {
+    name: "4K Webcam with Auto-Focus", icon: "📷", price: 79.99, rating: 4.6, reviews: 2788,
+    categories: ["creator"], badge: "CREATOR PICK", tags: ["webcam", "4k", "streaming", "camera"],
+    pros: ["Sharp image in low light", "Built-in privacy cover"], cons: ["Needs USB 3.0 port"],
+    link: "#" // REPLACE_WITH_AFFILIATE_LINK
+  }
+];
+
+/* TINY AMERICA — add a state here when a new one goes live */
+const LIVE_STATES = ["California","Nevada","Colorado","Missouri","Texas","Michigan","Tennessee","Kentucky","Florida","New York"];
+
+/* ===== Everything below is app logic; no need to edit ===== */
+const ALL_STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
+
+const TABS = [
+  { id: "all", label: "All", test: () => true },
+  { id: "gaming", label: "Gaming Gear", test: p => p.categories.includes("gaming") },
+  { id: "creator", label: "Creator Setup", test: p => p.categories.includes("creator") },
+  { id: "under50", label: "Under $50", test: p => p.price < 50 },
+  { id: "tiny", label: "Tiny America Picks", test: p => p.categories.includes("tiny") }
+];
+const BADGE_CLASS = { "BEST VALUE": "", "CREATOR PICK": "creator", "UNDER $30": "under" };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let activeTab = "all";
+
+function stars(r) {
+  const full = Math.round(r);
+  return "★".repeat(full) + "☆".repeat(5 - full);
+}
+
+function renderTabs() {
+  $("tabs").innerHTML = TABS.map(t =>
+    `<button class="tab" type="button" data-id="${t.id}" aria-pressed="${t.id === activeTab}">${t.label}</button>`).join("");
+}
+
+function renderProducts() {
+  const q = $("search").value.trim().toLowerCase();
+  const tab = TABS.find(t => t.id === activeTab);
+  const list = PRODUCTS.filter(p => tab.test(p) &&
+    (!q || (p.name + " " + p.tags.join(" ")).toLowerCase().includes(q)));
+  $("grid").innerHTML = list.length ? list.map((p, i) => `
+    <article class="card" style="animation-delay:${i * 50}ms">
+      <div class="thumb"><span aria-hidden="true">${p.icon}</span>
+        ${p.badge ? `<div class="badge ${BADGE_CLASS[p.badge] || ""}">${esc(p.badge)}</div>` : ""}
+      </div>
+      <div class="body">
+        <h3>${esc(p.name)}</h3>
+        <div class="rating"><span class="stars" aria-label="${p.rating} out of 5 stars">${stars(p.rating)}</span>
+          ${p.rating.toFixed(1)} (${p.reviews.toLocaleString()})</div>
+        <ul class="list">
+          ${p.pros.map(x => `<li class="pro">${esc(x)}</li>`).join("")}
+          ${p.cons.map(x => `<li class="con">${esc(x)}</li>`).join("")}
+        </ul>
+        <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <div class="foot">
+          <div class="price">$${p.price.toFixed(2)}</div>
+          <a class="btn primary" href="${esc(p.link)}" target="_blank" rel="sponsored noopener">Check Price / Buy</a>
+        </div>
+      </div>
+    </article>`).join("") : `<div class="empty">No matches. Try another search or category. 🔍</div>`;
+}
+
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  activeTab = b.dataset.id; renderTabs(); renderProducts();
+});
+$("search").addEventListener("input", renderProducts);
+
+/* Tiny America */
+function renderStates() {
+  $("states").innerHTML = LIVE_STATES.map(s => `<div class="state"><b>✓</b>${esc(s)}</div>`).join("");
+  $("count").textContent = `${LIVE_STATES.length} / 50 live`;
+  requestAnimationFrame(() => { $("bar").style.width = (LIVE_STATES.length / 50 * 100) + "%"; });
+  $("stateList").innerHTML = ALL_STATES.filter(s => !LIVE_STATES.includes(s)).map(s => `<option value="${esc(s)}">`).join("");
+}
+
+function matchState(v) {
+  return ALL_STATES.find(s => s.toLowerCase() === v.trim().toLowerCase());
+}
+function commentFor(state) {
+  return `Tiny America ${state} next please! 🗺️🔥 @GreenbeenPlays9`;
+}
+function updatePreview() {
+  const s = matchState($("stateInput").value);
+  $("preview").textContent = commentFor(s || "[your state]");
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (_) {
+    const t = document.createElement("textarea");
+    t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
+    t.remove(); return ok;
+  }
+}
+function say(text, err) { const m = $("msg"); m.textContent = text; m.className = "msg" + (err ? " err" : ""); }
+
+$("stateInput").addEventListener("input", () => { updatePreview(); say(""); });
+$("copyBtn").addEventListener("click", async () => {
+  const state = matchState($("stateInput").value);
+  if (!state) return say("Pick a valid US state from the list first.", true);
+  if (LIVE_STATES.includes(state)) return say(`${state} is already live! Pick a state that isn't checked off yet.`, true);
+  const ok = await copyText(commentFor(state));
+  say(ok ? "Copied! Now paste it on my latest Short or TikTok 👇" : "Couldn't copy automatically. Select the text above and copy it.", !ok);
+});
+
+renderTabs(); renderProducts(); renderStates(); updatePreview();
+$("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
