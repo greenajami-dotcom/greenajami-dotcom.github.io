@@ -24,18 +24,19 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
-LEADS_FILE = Path(__file__).parent / "leads.csv"
-FIELDS = ["company_name", "website", "email", "status", "last_contacted", "notes"]
+from leads_io import FIELDS, LEADS_FILE, read_leads, write_leads
 
 USER_AGENT = "Mozilla/5.0 (compatible; OutreachEmailFinder/1.0)"
 TIMEOUT = 15
-MAX_PAGES_PER_SITE = 6
+MAX_PAGES_PER_SITE = 8
 MAX_BYTES = 2_000_000
 
 # Link text / URL fragments that suggest a page lists contact details.
 CONTACT_HINTS = ("contact", "about", "team", "impressum", "support", "reach", "get-in-touch",
+                 "partner", "sponsor", "advertis", "business", "creator", "influencer", "press", "media",
                  "צור-קשר", "צור קשר", "אודות", "יצירת קשר", "קשר")
-COMMON_PATHS = ("/contact", "/contact-us", "/about", "/about-us", "/team", "/impressum")
+COMMON_PATHS = ("/contact", "/contact-us", "/about", "/about-us", "/partnerships", "/partners",
+                "/creators", "/business", "/press", "/team", "/impressum")
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}")
 # "name [at] site [dot] com" style obfuscation
@@ -49,7 +50,11 @@ BAD_DOMAINS = ("example.com", "example.org", "example.net", "sentry.io", "wixpre
                "sentry-next.wixpress.com", "domain.com", "email.com", "yourdomain.com", "test.com")
 BAD_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".css", ".js", ".woff", ".woff2")
 # Role addresses are preferred for B2B outreach, in this order.
-PREFERRED_LOCALPARTS = ("hello", "contact", "info", "sales", "partnerships", "business", "office", "team", "hi")
+# For sponsorship outreach, marketing/partnership/creator inboxes come first.
+PREFERRED_LOCALPARTS = ("partnerships", "partnership", "partners", "sponsorships", "sponsorship",
+                        "influencers", "influencer", "creators", "creator", "marketing", "brand",
+                        "bizdev", "bd", "business", "collabs", "collab", "hello", "contact", "info",
+                        "press", "media", "sales", "office", "team", "hi")
 
 
 def normalize_url(raw: str) -> str:
@@ -210,23 +215,7 @@ def scrape_site(url: str, fetcher: Fetcher) -> dict:
     return result
 
 
-# ---------- leads.csv helpers ----------
-
-def read_leads() -> list:
-    if not LEADS_FILE.exists():
-        return []
-    with LEADS_FILE.open(newline="", encoding="utf-8-sig") as f:
-        return [{k: (row.get(k) or "") for k in FIELDS} for row in csv.DictReader(f)]
-
-
-def write_leads(rows: list) -> None:
-    tmp = LEADS_FILE.with_suffix(".csv.tmp")
-    with tmp.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
-        w.writeheader()
-        w.writerows(rows)
-    tmp.replace(LEADS_FILE)
-
+# ---------- input helpers ----------
 
 def read_input_file(path: str) -> list:
     """Return [(company_name, website)] from a text file (URL per line) or CSV with a 'website' column."""
@@ -242,6 +231,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("websites", nargs="*", help="company website URLs")
     ap.add_argument("--input", "-i", help="text file (URL per line) or CSV with a 'website' column")
+    ap.add_argument("--tag", help='label stored in notes for new leads, e.g. "roblox-studio" or "gaming-brand"')
     ap.add_argument("--delay", type=float, default=1.5, help="seconds between requests (default 1.5)")
     ap.add_argument("--dry-run", action="store_true", help="print findings without writing leads.csv")
     args = ap.parse_args()
@@ -279,7 +269,8 @@ def main() -> int:
             continue
         if best.lower() in known_emails:
             continue
-        note = ("Other emails found: " + ", ".join(others[:5])) if others else ""
+        parts = ([f"[{args.tag}]"] if args.tag else []) + (["Other emails: " + ", ".join(others[:5])] if others else [])
+        note = " ".join(parts)
         row = by_domain.get(dom)
         if row is not None:
             if not row["email"]:
