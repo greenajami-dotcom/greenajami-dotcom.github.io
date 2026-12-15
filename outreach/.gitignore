@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 sent_log.json
 leads.csv
+replies_log.json

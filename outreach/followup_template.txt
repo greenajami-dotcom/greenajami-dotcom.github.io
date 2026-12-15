@@ -1,0 +1,16 @@
+Subject: Re: {original_subject}
+
+Hi {first_name},
+
+Thanks so much for getting back to me! I'd love to put together a sample Short for {company_name}.
+
+To make it as relevant as possible, could you tell me:
+1. Which game or product you'd like featured
+2. Which platforms matter most (TikTok, Reels, YouTube Shorts)
+3. Any style guidelines, tone or deadlines I should know about
+
+Once I have that, I'll get a sample over to you.
+
+Best,
+{sender_name}
+GreenbeenPlays
