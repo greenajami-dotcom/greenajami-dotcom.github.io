@@ -34,8 +34,9 @@ MAX_BYTES = 2_000_000
 # Link text / URL fragments that suggest a page lists contact details.
 CONTACT_HINTS = ("contact", "about", "team", "impressum", "support", "reach", "get-in-touch",
                  "partner", "sponsor", "advertis", "business", "creator", "influencer", "press", "media",
+                 "social", "community", "marketing", "brand", "careers-marketing",
                  "צור-קשר", "צור קשר", "אודות", "יצירת קשר", "קשר")
-COMMON_PATHS = ("/contact", "/contact-us", "/about", "/about-us", "/partnerships", "/partners",
+COMMON_PATHS = ("/contact", "/contact-us", "/about", "/about-us", "/partnerships", "/partners", "/community", "/marketing",
                 "/creators", "/business", "/press", "/team", "/impressum")
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}")
@@ -50,9 +51,10 @@ BAD_DOMAINS = ("example.com", "example.org", "example.net", "sentry.io", "wixpre
                "sentry-next.wixpress.com", "domain.com", "email.com", "yourdomain.com", "test.com")
 BAD_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".css", ".js", ".woff", ".woff2")
 # Role addresses are preferred for B2B outreach, in this order.
-# For sponsorship outreach, marketing/partnership/creator inboxes come first.
-PREFERRED_LOCALPARTS = ("partnerships", "partnership", "partners", "sponsorships", "sponsorship",
-                        "influencers", "influencer", "creators", "creator", "marketing", "brand",
+# For short-form video services, social/content/community/marketing inboxes come first, then partnerships.
+PREFERRED_LOCALPARTS = ("social", "socialmedia", "content", "community", "marketing", "brand",
+                        "partnerships", "partnership", "partners", "sponsorships", "sponsorship",
+                        "influencers", "influencer", "creators", "creator",
                         "bizdev", "bd", "business", "collabs", "collab", "hello", "contact", "info",
                         "press", "media", "sales", "office", "team", "hi")
 
@@ -231,7 +233,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("websites", nargs="*", help="company website URLs")
     ap.add_argument("--input", "-i", help="text file (URL per line) or CSV with a 'website' column")
-    ap.add_argument("--tag", help='label stored in notes for new leads, e.g. "roblox-studio" or "gaming-brand"')
+    ap.add_argument("--tag", help='label stored in notes for new leads, e.g. "roblox-studio", "game-studio", "gaming-brand", "tech-brand"')
     ap.add_argument("--delay", type=float, default=1.5, help="seconds between requests (default 1.5)")
     ap.add_argument("--dry-run", action="store_true", help="print findings without writing leads.csv")
     args = ap.parse_args()

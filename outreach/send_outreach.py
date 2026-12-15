@@ -6,7 +6,9 @@
     python send_outreach.py                    # real run (respects daily limit + random delays)
     python send_outreach.py --limit 5          # send at most 5 this run
 
-Edit the message in email_template.txt. Placeholders: {company_name} {sender_name} {website} {email}.
+    python send_outreach.py --template email_template_sponsor.txt   # use a different template
+
+Edit the message in email_template.txt (default; offers a sample short for THEIR page). Placeholders: {company_name} {sender_name} {website} {email}.
 Safe to stop (Ctrl+C) and re-run at any time: progress is saved after every email.
 """
 import argparse
@@ -28,7 +30,8 @@ from dotenv import load_dotenv
 from leads_io import read_leads, write_leads
 
 HERE = Path(__file__).parent
-TEMPLATE_FILE = HERE / "email_template.txt"
+DEFAULT_TEMPLATE = HERE / "email_template.txt"
+TEMPLATE_FILE = DEFAULT_TEMPLATE
 SENT_LOG = HERE / "sent_log.json"
 EMAIL_OK = re.compile(r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$")
 RESERVED_DOMAINS = ("example.com", "example.org", "example.net", "localhost", "invalid", "test")
@@ -199,9 +202,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="show what would be sent; send nothing")
     ap.add_argument("--test-to", metavar="ADDRESS", help="send one rendered email to this address; leads.csv untouched")
+    ap.add_argument("--template", help="template file to use (default: email_template.txt)")
     ap.add_argument("--limit", type=int, help="max emails this run (the daily limit still applies)")
     args = ap.parse_args()
 
+    global TEMPLATE_FILE
+    if args.template:
+        TEMPLATE_FILE = Path(args.template)
+        if not TEMPLATE_FILE.exists():
+            sys.exit(f"Template not found: {args.template}")
     cfg = load_config(need_credentials=not args.dry_run)
     leads = read_leads()
     log = load_log()

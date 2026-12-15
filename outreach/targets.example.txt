@@ -1,7 +1,9 @@
-# One website per line. Copy to targets.txt, then run:
-#   python find_emails.py --input targets.txt --tag roblox-studio
-# Where to find targets: Roblox "Discover" -> top games -> creator group links/socials,
-# devforum.roblox.com showcases, studio/brand sites you see in gaming YouTube/TikTok sponsorships.
-# Add only businesses with a public business/partnership contact.
+# One website per line. Copy to targets.txt, then run one batch per audience so each gets a tag:
+#   python find_emails.py --input roblox_devs.txt --tag roblox-dev
+#   python find_emails.py --input studios.txt     --tag game-studio
+#   python find_emails.py --input brands.txt      --tag gaming-tech-brand
+# Where to find targets: Roblox Discover top games -> creator group links/socials, devforum.roblox.com
+# showcases, indie studio lists on itch.io / IndieDB, gaming-peripheral and tech brand sites, and brands
+# you see sponsoring gaming YouTubers. Prefer businesses that already post short-form video.
 # studio-website.com
 # gaming-brand.com
