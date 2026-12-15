@@ -3,3 +3,4 @@
 __pycache__/
 *.pyc
 sent_log.json
+leads.csv
